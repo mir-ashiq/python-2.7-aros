@@ -14,7 +14,7 @@ Body:
 > "Port Python 2.7 core to AROS".
 >
 > Sources, build system integration and full documentation:
-> **<repository URL>**
+> **https://github.com/mir-ashiq/python-2.7-aros**
 >
 > What it is:
 > - Full Python 2.7.18 interpreter built statically for both native
@@ -58,7 +58,7 @@ Body:
 
 > Project: Port Python 2.7 core to AROS
 >
-> The port is complete and available at <repository URL>:
+> The port is complete and available at https://github.com/mir-ashiq/python-2.7-aros:
 >
 > - Python 2.7.18 core cross-builds cleanly for AROS native i386
 >   (ABIv0) and x86_64 (ABIv11); both interpreters link with zero
@@ -85,5 +85,5 @@ Body:
 
 ## 3. Contact
 
-- Author: mir-ashiq (<email from the repository's commit history>)
-- Repository: <repository URL>
+- Author: mir-ashiq (imsrenpsycho@gmail.com)
+- Repository: https://github.com/mir-ashiq/python-2.7-aros
