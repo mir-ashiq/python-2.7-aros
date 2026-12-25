@@ -1,0 +1,90 @@
+# -*- makefile -*-
+# Modules/Setup for the AROS port of Python 2.7.18 — static build.
+#
+# tools/aros-build.sh copies this file to <builddir>/Modules/Setup before
+# running `make`. All extension modules are linked statically into the
+# interpreter (the AROS core port, like the 2008-era AROS Python 2.5.2 port
+# and the MorphOS CPython port, does not support dynamic loading of
+# Python extensions — see PATCHES.md).
+#
+# Module set notes:
+#  - 'signal' and 'thread' are listed here explicitly: normally setup.py
+#    would build them, but a static AROS build never runs setup.py.
+#  - pyexpat/_elementtree use the expat sources bundled with CPython
+#    (Modules/expat) — no external expat dependency.
+#  - zlib/bz2 link against the zlib/libbz2 shipped in the AROS SDK.
+
+*static*
+
+# --- mandatory set (as in upstream Setup.dist) ---
+posix posixmodule.c             # posix (AROSC) system calls
+errno errnomodule.c             # posix errno values
+pwd pwdmodule.c                 # needed to find the user's home dir
+_sre _sre.c                     # new regular expressions
+_codecs _codecsmodule.c         # builtin codecs and codec registry
+_weakref _weakref.c             # weak references
+zipimport zipimport.c           # always imported at startup
+_symtable symtablemodule.c      # depends on .h files setup.py doesn't track
+xxsubtype xxsubtype.c
+
+# --- always present, non-UNIX-dependent ---
+array arraymodule.c
+cmath cmathmodule.c _math.c
+math mathmodule.c _math.c
+_struct _struct.c
+time timemodule.c
+operator operator.c
+_testcapi _testcapimodule.c
+_random _randommodule.c
+_collections _collectionsmodule.c
+_heapq _heapqmodule.c
+itertools itertoolsmodule.c
+strop stropmodule.c
+_functools _functoolsmodule.c
+datetime datetimemodule.c
+_bisect _bisectmodule.c
+unicodedata unicodedata.c
+_locale _localemodule.c
+_json _json.c
+_io -I$(srcdir)/Modules/_io _io/bufferedio.c _io/bytesio.c _io/fileio.c _io/iobase.c _io/_iomodule.c _io/stringio.c _io/textio.c
+
+# --- UNIX-dependent, provided by the AROS C library (arosc) ---
+# NOTE: the 'thread' and 'signal' modules are added by configure
+# (--with-threads) via Modules/Setup.config — do NOT list them here.
+fcntl fcntlmodule.c
+grp grpmodule.c
+select selectmodule.c -lnet
+_csv _csv.c
+_socket socketmodule.c timemodule.c -lnet
+# termios: NOT enabled — AROSC's <termios.h> exists but tcdrain/tcflow/
+# tcflush/tcsendbreak are not implemented in the SDK libraries.
+# syslog: NOT enabled — openlog/syslog are not implemented in AROSC.
+# resource: NOT enabled — the AROSC <sys/resource.h> lacks struct
+# rusage and RLIM_NLIMITS, so the module cannot compile; resource
+# functionality is documented as unsupported on AROS (TEST_REPORT.md).
+
+# --- accelerators / codecs ---
+audioop audioop.c
+binascii binascii.c
+parser parsermodule.c
+cStringIO cStringIO.c
+cPickle cPickle.c
+_md5 md5module.c md5.c
+_sha shamodule.c
+_sha256 sha256module.c
+_sha512 sha512module.c
+zlib zlibmodule.c -lz
+bz2 bz2module.c -lbz2
+_hotshot _hotshot.c
+_lsprof _lsprof.c rotatingtree.c
+_multibytecodec cjkcodecs/multibytecodec.c
+_codecs_cn cjkcodecs/_codecs_cn.c
+_codecs_hk cjkcodecs/_codecs_hk.c
+_codecs_iso2022 cjkcodecs/_codecs_iso2022.c
+_codecs_jp cjkcodecs/_codecs_jp.c
+_codecs_kr cjkcodecs/_codecs_kr.c
+_codecs_tw cjkcodecs/_codecs_tw.c
+
+# --- XML support (bundled expat sources) ---
+pyexpat expat/xmlparse.c expat/xmlrole.c expat/xmltok.c pyexpat.c -I$(srcdir)/Modules/expat -DHAVE_EXPAT_CONFIG_H -DXML_POOR_ENTROPY -DUSE_PYEXPAT_CAPI
+_elementtree -I$(srcdir)/Modules/expat -DHAVE_EXPAT_CONFIG_H -DUSE_PYEXPAT_CAPI _elementtree.c

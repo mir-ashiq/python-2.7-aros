@@ -1,0 +1,218 @@
+# Copyright (C) 2026, AROS Python 2.7 port contributors.
+# mmakefile.src for the AROS port of Python 2.7.18.
+#
+# This file is the build-system integration for
+# contrib/development/python in the AROS tree; the port
+# sources live in the python-2.7.18/ subdirectory.
+#
+# The FILES list below was generated from the object lists of the
+# verified cross builds (tools/aros-build.sh), see AROS-PORT/PATCHES.md.
+
+include $(SRCDIR)/config/aros.cfg
+
+PYDIR   := $(SRCDIR)/contrib/development/python/python-2.7.18
+GENPY   := $(GENDIR)/$(CURDIR)
+EXEDIR  := $(AROSDIR)
+
+# Per-target generated configuration headers (from the verified
+# cross builds) plus the static-module registry config.c.
+ifeq ($(CPU),x86_64)
+PYCONFIG := pyconfig.h.aros-x86_64
+else
+ifneq ($(CPU),i386)
+$(error Python 2.7 AROS port: unsupported CPU $(CPU))
+endif
+PYCONFIG := pyconfig.h.aros-i386
+endif
+
+FILES := \
+    python-2.7.18/Objects/abstract.c \
+    python-2.7.18/Objects/boolobject.c \
+    python-2.7.18/Objects/bufferobject.c \
+    python-2.7.18/Objects/bytes_methods.c \
+    python-2.7.18/Objects/bytearrayobject.c \
+    python-2.7.18/Objects/capsule.c \
+    python-2.7.18/Objects/cellobject.c \
+    python-2.7.18/Objects/classobject.c \
+    python-2.7.18/Objects/cobject.c \
+    python-2.7.18/Objects/codeobject.c \
+    python-2.7.18/Objects/complexobject.c \
+    python-2.7.18/Objects/descrobject.c \
+    python-2.7.18/Objects/enumobject.c \
+    python-2.7.18/Objects/exceptions.c \
+    python-2.7.18/Objects/genobject.c \
+    python-2.7.18/Objects/fileobject.c \
+    python-2.7.18/Objects/floatobject.c \
+    python-2.7.18/Objects/frameobject.c \
+    python-2.7.18/Objects/funcobject.c \
+    python-2.7.18/Objects/intobject.c \
+    python-2.7.18/Objects/iterobject.c \
+    python-2.7.18/Objects/listobject.c \
+    python-2.7.18/Objects/longobject.c \
+    python-2.7.18/Objects/dictobject.c \
+    python-2.7.18/Objects/memoryobject.c \
+    python-2.7.18/Objects/methodobject.c \
+    python-2.7.18/Objects/moduleobject.c \
+    python-2.7.18/Objects/object.c \
+    python-2.7.18/Objects/obmalloc.c \
+    python-2.7.18/Objects/rangeobject.c \
+    python-2.7.18/Objects/setobject.c \
+    python-2.7.18/Objects/sliceobject.c \
+    python-2.7.18/Objects/stringobject.c \
+    python-2.7.18/Objects/structseq.c \
+    python-2.7.18/Objects/tupleobject.c \
+    python-2.7.18/Objects/typeobject.c \
+    python-2.7.18/Objects/weakrefobject.c \
+    python-2.7.18/Objects/unicodeobject.c \
+    python-2.7.18/Objects/unicodectype.c \
+    python-2.7.18/Parser/acceler.c \
+    python-2.7.18/Parser/grammar1.c \
+    python-2.7.18/Parser/listnode.c \
+    python-2.7.18/Parser/node.c \
+    python-2.7.18/Parser/parser.c \
+    python-2.7.18/Parser/parsetok.c \
+    python-2.7.18/Parser/bitset.c \
+    python-2.7.18/Parser/metagrammar.c \
+    python-2.7.18/Parser/firstsets.c \
+    python-2.7.18/Parser/grammar.c \
+    python-2.7.18/Parser/pgen.c \
+    python-2.7.18/Parser/myreadline.c \
+    python-2.7.18/Parser/tokenizer.c \
+    python-2.7.18/Python/_warnings.c \
+    python-2.7.18/Python/Python-ast.c \
+    python-2.7.18/Python/asdl.c \
+    python-2.7.18/Python/ast.c \
+    python-2.7.18/Python/bltinmodule.c \
+    python-2.7.18/Python/ceval.c \
+    python-2.7.18/Python/compile.c \
+    python-2.7.18/Python/codecs.c \
+    python-2.7.18/Python/errors.c \
+    python-2.7.18/Python/frozen.c \
+    python-2.7.18/Python/frozenmain.c \
+    python-2.7.18/Python/future.c \
+    python-2.7.18/Python/getargs.c \
+    python-2.7.18/Python/getcompiler.c \
+    python-2.7.18/Python/getcopyright.c \
+    python-2.7.18/Python/getplatform.c \
+    python-2.7.18/Python/getversion.c \
+    python-2.7.18/Python/graminit.c \
+    python-2.7.18/Python/import.c \
+    python-2.7.18/Python/importdl.c \
+    python-2.7.18/Python/marshal.c \
+    python-2.7.18/Python/modsupport.c \
+    python-2.7.18/Python/mystrtoul.c \
+    python-2.7.18/Python/mysnprintf.c \
+    python-2.7.18/Python/peephole.c \
+    python-2.7.18/Python/pyarena.c \
+    python-2.7.18/Python/pyctype.c \
+    python-2.7.18/Python/pyfpe.c \
+    python-2.7.18/Python/pymath.c \
+    python-2.7.18/Python/pystate.c \
+    python-2.7.18/Python/pythonrun.c \
+    python-2.7.18/Python/random.c \
+    python-2.7.18/Python/structmember.c \
+    python-2.7.18/Python/symtable.c \
+    python-2.7.18/Python/sysmodule.c \
+    python-2.7.18/Python/traceback.c \
+    python-2.7.18/Python/getopt.c \
+    python-2.7.18/Python/pystrcmp.c \
+    python-2.7.18/Python/pystrtod.c \
+    python-2.7.18/Python/dtoa.c \
+    python-2.7.18/Python/formatter_unicode.c \
+    python-2.7.18/Python/formatter_string.c \
+    python-2.7.18/Python/thread.c \
+    python-2.7.18/Modules/getpath.c \
+    python-2.7.18/Modules/main.c \
+    python-2.7.18/Modules/gcmodule.c \
+    python-2.7.18/Modules/threadmodule.c \
+    python-2.7.18/Modules/signalmodule.c \
+    python-2.7.18/Modules/posixmodule.c \
+    python-2.7.18/Modules/errnomodule.c \
+    python-2.7.18/Modules/pwdmodule.c \
+    python-2.7.18/Modules/_sre.c \
+    python-2.7.18/Modules/_codecsmodule.c \
+    python-2.7.18/Modules/_weakref.c \
+    python-2.7.18/Modules/zipimport.c \
+    python-2.7.18/Modules/symtablemodule.c \
+    python-2.7.18/Modules/xxsubtype.c \
+    python-2.7.18/Modules/arraymodule.c \
+    python-2.7.18/Modules/cmathmodule.c \
+    python-2.7.18/Modules/_math.c \
+    python-2.7.18/Modules/mathmodule.c \
+    python-2.7.18/Modules/_struct.c \
+    python-2.7.18/Modules/timemodule.c \
+    python-2.7.18/Modules/operator.c \
+    python-2.7.18/Modules/_testcapimodule.c \
+    python-2.7.18/Modules/_randommodule.c \
+    python-2.7.18/Modules/_collectionsmodule.c \
+    python-2.7.18/Modules/_heapqmodule.c \
+    python-2.7.18/Modules/itertoolsmodule.c \
+    python-2.7.18/Modules/stropmodule.c \
+    python-2.7.18/Modules/_functoolsmodule.c \
+    python-2.7.18/Modules/_bisectmodule.c \
+    python-2.7.18/Modules/unicodedata.c \
+    python-2.7.18/Modules/_localemodule.c \
+    python-2.7.18/Modules/_json.c \
+    python-2.7.18/Modules/_io/bufferedio.c \
+    python-2.7.18/Modules/_io/bytesio.c \
+    python-2.7.18/Modules/_io/fileio.c \
+    python-2.7.18/Modules/_io/iobase.c \
+    python-2.7.18/Modules/_io/_iomodule.c \
+    python-2.7.18/Modules/_io/stringio.c \
+    python-2.7.18/Modules/_io/textio.c \
+    python-2.7.18/Modules/fcntlmodule.c \
+    python-2.7.18/Modules/grpmodule.c \
+    python-2.7.18/Modules/selectmodule.c \
+    python-2.7.18/Modules/_csv.c \
+    python-2.7.18/Modules/socketmodule.c \
+    python-2.7.18/Modules/audioop.c \
+    python-2.7.18/Modules/binascii.c \
+    python-2.7.18/Modules/parsermodule.c \
+    python-2.7.18/Modules/cStringIO.c \
+    python-2.7.18/Modules/cPickle.c \
+    python-2.7.18/Modules/md5module.c \
+    python-2.7.18/Modules/md5.c \
+    python-2.7.18/Modules/shamodule.c \
+    python-2.7.18/Modules/sha256module.c \
+    python-2.7.18/Modules/sha512module.c \
+    python-2.7.18/Modules/zlibmodule.c \
+    python-2.7.18/Modules/bz2module.c \
+    python-2.7.18/Modules/_hotshot.c \
+    python-2.7.18/Modules/_lsprof.c \
+    python-2.7.18/Modules/rotatingtree.c \
+    python-2.7.18/Modules/cjkcodecs/multibytecodec.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_cn.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_hk.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_iso2022.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_jp.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_kr.c \
+    python-2.7.18/Modules/cjkcodecs/_codecs_tw.c \
+    python-2.7.18/Modules/expat/xmlparse.c \
+    python-2.7.18/Modules/expat/xmlrole.c \
+    python-2.7.18/Modules/expat/xmltok.c \
+    python-2.7.18/Modules/pyexpat.c \
+    python-2.7.18/Modules/_elementtree.c \
+    python-2.7.18/Modules/config.c
+
+USER_CPPFLAGS := -I$(PYDIR)/Include -I$(GENPY) \
+    -D__AROS__ -DPy_BUILD_CORE -DNDEBUG \
+    -fno-strict-aliasing -fwrapv -Wall
+
+#MM- development : python27
+#MM python27 : python27-prepare
+
+# Prepare generated files: copy the pyconfig.h verified for this
+# target and the static-module registry config.c into the source
+# tree (the same files the cross build generates).
+python27-prepare : $(PYDIR)/Include/pyconfig.h $(PYDIR)/Modules/config.c
+$(PYDIR)/Include/pyconfig.h : $(PYDIR)/AROS-PORT/$(PYCONFIG)
+	@$(CP) $< $@
+$(PYDIR)/Modules/config.c : $(PYDIR)/AROS-PORT/config.c
+	@$(CP) $< $@
+
+%build_prog mmake=python27 \
+    progname=python targetdir=$(EXEDIR) \
+    files=$(FILES) objdir=$(GENPY) \
+    uselibs="pthread z bz2 net"
+
+%common

@@ -934,7 +934,8 @@ calibrate(void)
 #endif
     }
 #if defined(MS_WINDOWS) || defined(PYOS_OS2) || \
-    defined(__VMS) || defined (__QNX__)
+    defined(__VMS) || defined (__QNX__) || defined(__AROS__)
+    /* AROS: AROSC does not provide struct rusage / getrusage(). */
     rusage_diff = -1;
 #else
     {

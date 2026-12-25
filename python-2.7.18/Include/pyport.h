@@ -668,6 +668,10 @@ extern char * _getpty(int *, int, mode_t, int);
 /* BSDI does not supply a prototype for the 'openpty' and 'forkpty'
    functions, even though they are included in libutil. */
 #include <termios.h>
+#ifdef __AROS__
+/* AROS: struct winsize is declared in <sys/ioctl.h>, not in <termios.h>. */
+#include <sys/ioctl.h>
+#endif
 extern int openpty(int *, int *, char *, struct termios *, struct winsize *);
 extern pid_t forkpty(int *, char *, struct termios *, struct winsize *);
 #endif /* !defined(HAVE_PTY_H) && !defined(HAVE_LIBUTIL_H) */

@@ -1,0 +1,125 @@
+# config.site for cross-compiling Python 2.7.18 to AROS x86_64 (ABIv11).
+# Used via:  CONFIG_SITE=config.site.aros-x86_64
+#
+# Only values that cannot be answered by a compile/link test are seeded
+# here (AC_RUN_IFELSE tests cannot execute on the cross target).
+# Every value is justified in PATCHES.md / BUILD.md; the type sizes were
+# measured on the target SDK with compile-only probes
+# (scripts/probe_sizes.sh, negative-array trick) because the autoconf
+# cross defaults describe a 32-bit target.
+
+ac_cv_sizeof_void_p=8
+ac_cv_sizeof_long=8
+ac_cv_sizeof_fpos_t=8
+ac_cv_sizeof_size_t=8
+ac_cv_sizeof_pid_t=8
+ac_cv_sizeof_off_t=8
+ac_cv_sizeof_uintptr_t=8
+ac_cv_sizeof_long_double=16
+# AROSC keeps 32-bit time_t and 4-byte pthread_t even on x86_64.
+ac_cv_sizeof_time_t=4
+ac_cv_sizeof_pthread_t=4
+
+# AROS has no pseudo-terminal device files.
+ac_cv_file__dev_ptmx=no
+ac_cv_file__dev_ptc=no
+
+# %zd printf() support: not verifiable at cross-build time; using the
+# conservative 'no' makes CPython print Py_ssize_t via casts and %ld,
+# which is correct on both ILP32 and LP64.
+# (cache var name per configure.ac: ac_cv_have_size_t_format)
+ac_cv_have_size_t_format=no
+
+# This port links all extension modules statically and does not support
+# dynamically loaded Python extensions; force the dynload_stub backend.
+ac_cv_func_dlopen=no
+
+# The AROS C library getaddrinfo() is a modern implementation, not the
+# historical glibc 2.2.5 broken one this configure test looks for.
+ac_cv_buggy_getaddrinfo=no
+
+# The AROSC mmap() symbol exists but <sys/mman.h> is not provided by the
+# SDK, so mmap() cannot be used portably; obmalloc then falls back to
+# malloc()ed arenas (correct behaviour for this port).
+ac_cv_func_mmap=no
+
+# AROSC "NOTIMPL" functions: these symbols link against the SDK
+# libraries but the AROS C library headers explicitly mark them
+# not-implemented (no prototype, and e.g. struct rusage/itimerval are
+# commented out). The corresponding Python code paths are disabled;
+# e.g. os.fork()/os.waitpid() stay available (waitpid IS implemented),
+# while getrusage()/wait3()/wait4()/setitimer()/... are not exposed.
+ac_cv_func_chflags=no
+ac_cv_func_ctermid=no
+ac_cv_func_fpathconf=no
+ac_cv_func_gethostbyname_r=no
+ac_cv_func_getitimer=no
+ac_cv_func_getpriority=no
+ac_cv_func_getresgid=no
+ac_cv_func_getresuid=no
+ac_cv_func_getsid=no
+ac_cv_func_getwd=no
+ac_cv_func_initgroups=no
+ac_cv_func_killpg=no
+ac_cv_func_lchflags=no
+ac_cv_func_lchmod=no
+ac_cv_func_lchown=no
+ac_cv_func_makedev=no
+ac_cv_func_mkfifo=no
+ac_cv_func_nice=no
+ac_cv_func_pause=no
+ac_cv_func_realpath=no
+ac_cv_func_setitimer=no
+ac_cv_func_setpgid=no
+ac_cv_func_setpgrp=no
+ac_cv_func_setregid=no
+ac_cv_func_setresgid=no
+ac_cv_func_setresuid=no
+ac_cv_func_setreuid=no
+ac_cv_func_siginterrupt=no
+ac_cv_func_tcsetpgrp=no
+ac_cv_func_tmpnam_r=no
+ac_cv_func_wait3=no
+ac_cv_func_wait4=no
+
+# No <poll.h>/<sys/poll.h> (struct pollfd) in the AROSC headers: the
+# select module provides select.select/select.epoll-less operation; the
+# select.poll() API is unavailable.
+ac_cv_func_poll=no
+
+# Second wave of AROSC truth (verified against the SDK static archives
+# with nm; the collect-aros link check cannot be relied upon during
+# configure because undefined symbols do not fail configure's conftest
+# links, see PATCHES.md):
+#  - fork/forkpty/openpty: no implementation anywhere in the SDK libs
+#    (AROSC implements vfork only) -> os.fork is unavailable;
+#    subprocess/multiprocessing are documented as limited.
+#  - getaddrinfo/getnameinfo/freeaddrinfo/gai_strerror: not implemented
+#    in libnet.a; the socket module falls back to gethostbyname().
+#  - alarm/ftime/wcscoll/confstr/plock/getentropy: not implemented.
+ac_cv_func_fork=no
+ac_cv_func_forkpty=no
+ac_cv_func_openpty=no
+ac_cv_func_getaddrinfo=no
+ac_cv_func_getnameinfo=no
+ac_cv_func_freeaddrinfo=no
+ac_cv_func_gai_strerror=no
+ac_cv_func_alarm=no
+ac_cv_func_ftime=no
+ac_cv_func_wcscoll=no
+ac_cv_func_confstr=no
+ac_cv_func_plock=no
+ac_cv_func_getentropy=no
+# makedev/major/minor: <sys/types.h> does not define them and the
+# implicit-declaration compile probe produced a false positive.
+ac_cv_has_makedev=no
+
+# OSF/1 _getpty(): not implemented by AROSC.
+ac_cv_func__getpty=no
+# getaddrinfo(): AROSC has no implementation (uncached configure test;
+# the answer is pre-seeded via the AC_CACHE_VAL wrapper).
+ac_cv_have_getaddrinfo=no
+
+# major()/minor()/makedev() device macros: not provided by AROSC
+# (uncached configure test; pre-seeded via the AC_CACHE_VAL wrapper).
+ac_cv_have_device_macros=no

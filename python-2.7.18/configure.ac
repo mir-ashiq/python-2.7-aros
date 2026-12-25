@@ -26,17 +26,17 @@ if test "$cross_compiling" = yes; then
     AC_MSG_CHECKING([for python interpreter for cross build])
     if test -z "$PYTHON_FOR_BUILD"; then
         for interp in python$PACKAGE_VERSION python2 python; do
-	    which $interp >/dev/null 2>&1 || continue
-	    if $interp -c 'import sys;sys.exit(not (sys.version_info@<:@:2@:>@ >= (2,7) and sys.version_info@<:@0@:>@ < 3))'; then
-	        break
-	    fi
+            which $interp >/dev/null 2>&1 || continue
+            if $interp -c 'import sys;sys.exit(not (sys.version_info@<:@:2@:>@ >= (2,7) and sys.version_info@<:@0@:>@ < 3))'; then
+                break
+            fi
             interp=
-	done
+        done
         if test x$interp = x; then
-	    AC_MSG_ERROR([python$PACKAGE_VERSION interpreter not found])
-	fi
+            AC_MSG_ERROR([python$PACKAGE_VERSION interpreter not found])
+        fi
         AC_MSG_RESULT($interp)
-	PYTHON_FOR_BUILD='_PYTHON_PROJECT_BASE=$(abs_builddir) _PYTHON_HOST_PLATFORM=$(_PYTHON_HOST_PLATFORM) PYTHONPATH=$(shell test -f pybuilddir.txt && echo $(abs_builddir)/`cat pybuilddir.txt`:)$(srcdir)/Lib:$(srcdir)/Lib/$(PLATDIR) '$interp
+        PYTHON_FOR_BUILD='_PYTHON_PROJECT_BASE=$(abs_builddir) _PYTHON_HOST_PLATFORM=$(_PYTHON_HOST_PLATFORM) PYTHONPATH=$(shell test -f pybuilddir.txt && echo $(abs_builddir)/`cat pybuilddir.txt`:)$(srcdir)/Lib:$(srcdir)/Lib/$(PLATDIR) '$interp
     fi
 elif test "$cross_compiling" = maybe; then
     AC_MSG_ERROR([Cross compiling required --host=HOST-TUPLE and --build=ARCH])
@@ -113,46 +113,46 @@ CONFIG_ARGS="$ac_configure_args"
 
 AC_MSG_CHECKING([for --enable-universalsdk])
 AC_ARG_ENABLE(universalsdk,
-	AS_HELP_STRING([--enable-universalsdk@<:@=SDKDIR@:>@], [Build fat binary against Mac OS X SDK]),
+        AS_HELP_STRING([--enable-universalsdk@<:@=SDKDIR@:>@], [Build fat binary against Mac OS X SDK]),
 [
-	case $enableval in
-	yes)
-		# Locate the best usable SDK, see Mac/README for more
-		# information
-		enableval="`/usr/bin/xcodebuild -version -sdk macosx Path 2>/dev/null`"
-		if ! ( echo $enableval | grep -E '\.sdk' 1>/dev/null )
-		then
-			enableval=/Developer/SDKs/MacOSX10.4u.sdk
-			if test ! -d "${enableval}"
-			then
-				enableval=/
-			fi
-		fi
-		;;
-	esac
-	case $enableval in
-	no)
-		UNIVERSALSDK=
-		enable_universalsdk=
-		;;
-	*)
-		UNIVERSALSDK=$enableval
-		if test ! -d "${UNIVERSALSDK}"
-		then
-			AC_MSG_ERROR([--enable-universalsdk specifies non-existing SDK: ${UNIVERSALSDK}])
-		fi
-		;;
-	esac
+        case $enableval in
+        yes)
+                # Locate the best usable SDK, see Mac/README for more
+                # information
+                enableval="`/usr/bin/xcodebuild -version -sdk macosx Path 2>/dev/null`"
+                if ! ( echo $enableval | grep -E '\.sdk' 1>/dev/null )
+                then
+                        enableval=/Developer/SDKs/MacOSX10.4u.sdk
+                        if test ! -d "${enableval}"
+                        then
+                                enableval=/
+                        fi
+                fi
+                ;;
+        esac
+        case $enableval in
+        no)
+                UNIVERSALSDK=
+                enable_universalsdk=
+                ;;
+        *)
+                UNIVERSALSDK=$enableval
+                if test ! -d "${UNIVERSALSDK}"
+                then
+                        AC_MSG_ERROR([--enable-universalsdk specifies non-existing SDK: ${UNIVERSALSDK}])
+                fi
+                ;;
+        esac
 
 ],[
-   	UNIVERSALSDK=
-	enable_universalsdk=
+        UNIVERSALSDK=
+        enable_universalsdk=
 ])
 if test -n "${UNIVERSALSDK}"
 then
-	AC_MSG_RESULT(${UNIVERSALSDK})
+        AC_MSG_RESULT(${UNIVERSALSDK})
 else
-	AC_MSG_RESULT(no)
+        AC_MSG_RESULT(no)
 fi
 AC_SUBST(UNIVERSALSDK)
 
@@ -164,13 +164,13 @@ ARCH_RUN_32BIT=""
 UNIVERSAL_ARCHS="32-bit"
 if test "`uname -s`" = "Darwin"
 then
-	if test -n "${UNIVERSALSDK}"
-	then
-		if test -z "`/usr/bin/file -L "${UNIVERSALSDK}/usr/lib/libSystem.dylib" | grep ppc`"
-		then
-			UNIVERSAL_ARCHS="intel"
-		fi
-	fi
+        if test -n "${UNIVERSALSDK}"
+        then
+                if test -z "`/usr/bin/file -L "${UNIVERSALSDK}/usr/lib/libSystem.dylib" | grep ppc`"
+                then
+                        UNIVERSAL_ARCHS="intel"
+                fi
+        fi
 fi
 
 AC_SUBST(LIPO_32BIT_FLAGS)
@@ -178,14 +178,14 @@ AC_MSG_CHECKING(for --with-universal-archs)
 AC_ARG_WITH(universal-archs,
     AS_HELP_STRING([--with-universal-archs=ARCH], [select architectures for universal build ("32-bit", "64-bit", "3-way", "intel", "intel-32", "intel-64", or "all")]),
 [
-	UNIVERSAL_ARCHS="$withval"
+        UNIVERSAL_ARCHS="$withval"
 ],
 [])
 if test -n "${UNIVERSALSDK}"
 then
-	AC_MSG_RESULT(${UNIVERSAL_ARCHS})
+        AC_MSG_RESULT(${UNIVERSAL_ARCHS})
 else
-	AC_MSG_RESULT(no)
+        AC_MSG_RESULT(no)
 fi
 
 AC_ARG_WITH(framework-name,
@@ -193,9 +193,9 @@ AC_ARG_WITH(framework-name,
                              [specify an alternate name of the framework built with --enable-framework]),
 [
     if test "${enable_framework}"; then
-	    :
+            :
     else
-	AC_MSG_ERROR([--with-framework-name without --enable-framework. See Mac/README])
+        AC_MSG_ERROR([--with-framework-name without --enable-framework. See Mac/README])
     fi
     PYTHONFRAMEWORK=${withval}
     PYTHONFRAMEWORKDIR=${withval}.framework
@@ -209,102 +209,102 @@ dnl quadrigraphs "@<:@" and "@:>@" produce "[" and "]" in the output
 AC_ARG_ENABLE(framework,
               AS_HELP_STRING([--enable-framework@<:@=INSTALLDIR@:>@], [Build (MacOSX|Darwin) framework]),
 [
-	case $enableval in
-	yes) 
-		enableval=/Library/Frameworks
-	esac
-	case $enableval in
-	no)
-		PYTHONFRAMEWORK=
-		PYTHONFRAMEWORKDIR=no-framework
-		PYTHONFRAMEWORKPREFIX=
-		PYTHONFRAMEWORKINSTALLDIR=
-		FRAMEWORKINSTALLFIRST=
-		FRAMEWORKINSTALLLAST=
-		FRAMEWORKALTINSTALLFIRST=
-		FRAMEWORKALTINSTALLLAST=
-		if test "x${prefix}" = "xNONE"; then
-			FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
-		else
-			FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
-		fi
-		enable_framework=
-		;;
-	*)
-		PYTHONFRAMEWORKPREFIX="${enableval}"
-		PYTHONFRAMEWORKINSTALLDIR=$PYTHONFRAMEWORKPREFIX/$PYTHONFRAMEWORKDIR
-		FRAMEWORKINSTALLFIRST="frameworkinstallstructure"
-		FRAMEWORKALTINSTALLFIRST="frameworkinstallstructure bininstall maninstall"
-		FRAMEWORKINSTALLLAST="frameworkinstallmaclib frameworkinstallapps frameworkinstallunixtools"
-		FRAMEWORKALTINSTALLLAST="frameworkinstallmaclib frameworkinstallapps frameworkaltinstallunixtools"
-		FRAMEWORKINSTALLAPPSPREFIX="/Applications"
+        case $enableval in
+        yes) 
+                enableval=/Library/Frameworks
+        esac
+        case $enableval in
+        no)
+                PYTHONFRAMEWORK=
+                PYTHONFRAMEWORKDIR=no-framework
+                PYTHONFRAMEWORKPREFIX=
+                PYTHONFRAMEWORKINSTALLDIR=
+                FRAMEWORKINSTALLFIRST=
+                FRAMEWORKINSTALLLAST=
+                FRAMEWORKALTINSTALLFIRST=
+                FRAMEWORKALTINSTALLLAST=
+                if test "x${prefix}" = "xNONE"; then
+                        FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
+                else
+                        FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
+                fi
+                enable_framework=
+                ;;
+        *)
+                PYTHONFRAMEWORKPREFIX="${enableval}"
+                PYTHONFRAMEWORKINSTALLDIR=$PYTHONFRAMEWORKPREFIX/$PYTHONFRAMEWORKDIR
+                FRAMEWORKINSTALLFIRST="frameworkinstallstructure"
+                FRAMEWORKALTINSTALLFIRST="frameworkinstallstructure bininstall maninstall"
+                FRAMEWORKINSTALLLAST="frameworkinstallmaclib frameworkinstallapps frameworkinstallunixtools"
+                FRAMEWORKALTINSTALLLAST="frameworkinstallmaclib frameworkinstallapps frameworkaltinstallunixtools"
+                FRAMEWORKINSTALLAPPSPREFIX="/Applications"
 
-		if test "x${prefix}" = "xNONE" ; then
-			FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
+                if test "x${prefix}" = "xNONE" ; then
+                        FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
 
-		else
-			FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
-		fi
+                else
+                        FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
+                fi
 
-		case "${enableval}" in
-		/System*)
-			FRAMEWORKINSTALLAPPSPREFIX="/Applications"
-			if test "${prefix}" = "NONE" ; then
-				# See below
-				FRAMEWORKUNIXTOOLSPREFIX="/usr"
-			fi
-			;;
+                case "${enableval}" in
+                /System*)
+                        FRAMEWORKINSTALLAPPSPREFIX="/Applications"
+                        if test "${prefix}" = "NONE" ; then
+                                # See below
+                                FRAMEWORKUNIXTOOLSPREFIX="/usr"
+                        fi
+                        ;;
 
-		/Library*)
-			FRAMEWORKINSTALLAPPSPREFIX="/Applications"
-			;;
+                /Library*)
+                        FRAMEWORKINSTALLAPPSPREFIX="/Applications"
+                        ;;
 
-		*/Library/Frameworks)
-			MDIR="`dirname "${enableval}"`"
-			MDIR="`dirname "${MDIR}"`"
-			FRAMEWORKINSTALLAPPSPREFIX="${MDIR}/Applications"
+                */Library/Frameworks)
+                        MDIR="`dirname "${enableval}"`"
+                        MDIR="`dirname "${MDIR}"`"
+                        FRAMEWORKINSTALLAPPSPREFIX="${MDIR}/Applications"
 
-			if test "${prefix}" = "NONE"; then
-				# User hasn't specified the 
-				# --prefix option, but wants to install
-				# the framework in a non-default location,
-				# ensure that the compatibility links get
-				# installed relative to that prefix as well
-				# instead of in /usr/local.
-				FRAMEWORKUNIXTOOLSPREFIX="${MDIR}"
-			fi
-			;;
+                        if test "${prefix}" = "NONE"; then
+                                # User hasn't specified the 
+                                # --prefix option, but wants to install
+                                # the framework in a non-default location,
+                                # ensure that the compatibility links get
+                                # installed relative to that prefix as well
+                                # instead of in /usr/local.
+                                FRAMEWORKUNIXTOOLSPREFIX="${MDIR}"
+                        fi
+                        ;;
 
-		*)
-			FRAMEWORKINSTALLAPPSPREFIX="/Applications"
-			;;
-		esac
+                *)
+                        FRAMEWORKINSTALLAPPSPREFIX="/Applications"
+                        ;;
+                esac
 
-		prefix=$PYTHONFRAMEWORKINSTALLDIR/Versions/$VERSION
+                prefix=$PYTHONFRAMEWORKINSTALLDIR/Versions/$VERSION
 
-		# Add files for Mac specific code to the list of output
-		# files:
-		AC_CONFIG_FILES(Mac/Makefile)
-		AC_CONFIG_FILES(Mac/PythonLauncher/Makefile)
-		AC_CONFIG_FILES(Mac/IDLE/Makefile)
-		AC_CONFIG_FILES(Mac/Resources/framework/Info.plist)
-		AC_CONFIG_FILES(Mac/Resources/app/Info.plist)
-	esac
-	],[
-	PYTHONFRAMEWORK=
-	PYTHONFRAMEWORKDIR=no-framework
-	PYTHONFRAMEWORKPREFIX=
-	PYTHONFRAMEWORKINSTALLDIR=
-	FRAMEWORKINSTALLFIRST=
-	FRAMEWORKINSTALLLAST=
-	FRAMEWORKALTINSTALLFIRST=
-	FRAMEWORKALTINSTALLLAST=
-	if test "x${prefix}" = "xNONE" ; then
-		FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
-	else
-		FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
-	fi
-	enable_framework=
+                # Add files for Mac specific code to the list of output
+                # files:
+                AC_CONFIG_FILES(Mac/Makefile)
+                AC_CONFIG_FILES(Mac/PythonLauncher/Makefile)
+                AC_CONFIG_FILES(Mac/IDLE/Makefile)
+                AC_CONFIG_FILES(Mac/Resources/framework/Info.plist)
+                AC_CONFIG_FILES(Mac/Resources/app/Info.plist)
+        esac
+        ],[
+        PYTHONFRAMEWORK=
+        PYTHONFRAMEWORKDIR=no-framework
+        PYTHONFRAMEWORKPREFIX=
+        PYTHONFRAMEWORKINSTALLDIR=
+        FRAMEWORKINSTALLFIRST=
+        FRAMEWORKINSTALLLAST=
+        FRAMEWORKALTINSTALLFIRST=
+        FRAMEWORKALTINSTALLLAST=
+        if test "x${prefix}" = "xNONE" ; then
+                FRAMEWORKUNIXTOOLSPREFIX="${ac_default_prefix}"
+        else
+                FRAMEWORKUNIXTOOLSPREFIX="${prefix}"
+        fi
+        enable_framework=
 
 ])
 AC_SUBST(PYTHONFRAMEWORK)
@@ -333,67 +333,75 @@ then
        # ac_sys_system and ac_sys_release are only used for setting
        # `define_xopen_source' in the case statement below. For the
        # current supported cross builds, this macro is not adjusted.
-	case "$host" in
-	*-*-linux*)
-		ac_sys_system=Linux
-		;;
-	*-*-cygwin*)
-		ac_sys_system=Cygwin
-		;;
-	*)
-		# for now, limit cross builds to known configurations
-		MACHDEP="unknown"
-		AC_MSG_ERROR([cross build not supported for $host])
-	esac
-	ac_sys_release=
+        case "$host" in
+        *-*-linux*)
+                ac_sys_system=Linux
+                ;;
+        *-*-cygwin*)
+                ac_sys_system=Cygwin
+                ;;
+        *-*-aros*)
+                ac_sys_system=AROS
+                ac_sys_release=
+                ;;
+        *)
+                # for now, limit cross builds to known configurations
+                MACHDEP="unknown"
+                AC_MSG_ERROR([cross build not supported for $host])
+        esac
+        ac_sys_release=
     else
-	ac_sys_system=`uname -s`
-	if test "$ac_sys_system" = "AIX" \
-	-o "$ac_sys_system" = "UnixWare" -o "$ac_sys_system" = "OpenUNIX"; then
-		ac_sys_release=`uname -v`
-	else
-		ac_sys_release=`uname -r`
-	fi
+        ac_sys_system=`uname -s`
+        if test "$ac_sys_system" = "AIX" \
+        -o "$ac_sys_system" = "UnixWare" -o "$ac_sys_system" = "OpenUNIX"; then
+                ac_sys_release=`uname -v`
+        else
+                ac_sys_release=`uname -r`
+        fi
     fi
     ac_md_system=`echo $ac_sys_system |
-			tr -d '[/ ]' | tr '[[A-Z]]' '[[a-z]]'`
+                        tr -d '[/ ]' | tr '[[A-Z]]' '[[a-z]]'`
     ac_md_release=`echo $ac_sys_release |
-			tr -d '[/ ]' | sed 's/^[[A-Z]]\.//' | sed 's/\..*//'`
+                        tr -d '[/ ]' | sed 's/^[[A-Z]]\.//' | sed 's/\..*//'`
     MACHDEP="$ac_md_system$ac_md_release"
 
     case $MACHDEP in
-	linux*) MACHDEP="linux2";;
-	cygwin*) MACHDEP="cygwin";;
-	darwin*) MACHDEP="darwin";;
-	atheos*) MACHDEP="atheos";;
+        linux*) MACHDEP="linux2";;
+        cygwin*) MACHDEP="cygwin";;
+        darwin*) MACHDEP="darwin";;
+        atheos*) MACHDEP="atheos";;
         irix646) MACHDEP="irix6";;
-	'')	MACHDEP="unknown";;
+        '')     MACHDEP="unknown";;
     esac
 fi
 
 AC_SUBST(_PYTHON_HOST_PLATFORM)
 if test "$cross_compiling" = yes; then
-	case "$host" in
-	*-*-linux*)
-		case "$host_cpu" in
-		arm*)
-			_host_cpu=arm
-			;;
-		*)
-			_host_cpu=$host_cpu
-		esac
-		;;
-	*-*-cygwin*)
-		_host_cpu=
-		;;
-	*)
-		# for now, limit cross builds to known configurations
-		MACHDEP="unknown"
-		AC_MSG_ERROR([cross build not supported for $host])
-	esac
-	_PYTHON_HOST_PLATFORM="$MACHDEP${_host_cpu:+-$_host_cpu}"
+        case "$host" in
+        *-*-linux*)
+                case "$host_cpu" in
+                arm*)
+                        _host_cpu=arm
+                        ;;
+                *)
+                        _host_cpu=$host_cpu
+                esac
+                ;;
+        *-*-cygwin*)
+                _host_cpu=
+                ;;
+        *-*-aros*)
+                # AROS: supported cross target.
+                _host_cpu=$host_cpu
+                ;;
+        *)
+                # for now, limit cross builds to known configurations
+                MACHDEP="unknown"
+                AC_MSG_ERROR([cross build not supported for $host])
+        esac
+        _PYTHON_HOST_PLATFORM="$MACHDEP${_host_cpu:+-$_host_cpu}"
 fi
-	
+        
 # Some systems cannot stand _XOPEN_SOURCE being defined at all; they
 # disable features if it is defined, without any means to access these
 # features as extensions. For these systems, we skip the definition of
@@ -487,7 +495,7 @@ then
   # several APIs are not declared. Since this is also needed in some
   # cases for HP-UX, we define it globally.
   AC_DEFINE(_XOPEN_SOURCE_EXTENDED, 1,
-   	    Define to activate Unix95-and-earlier features)
+            Define to activate Unix95-and-earlier features)
 
   AC_DEFINE(_POSIX_C_SOURCE, 200112L, Define to activate features from IEEE Stds 1003.1-2001)
   
@@ -520,16 +528,16 @@ AC_SUBST(EXTRAMACHDEPPATH)
 AC_MSG_CHECKING(EXTRAPLATDIR)
 if test -z "$EXTRAPLATDIR"
 then
-	case $MACHDEP in
-	darwin)	
-		EXTRAPLATDIR="\$(PLATMACDIRS)"
-		EXTRAMACHDEPPATH="\$(PLATMACPATH)"
-		;;
-	*) 
-		EXTRAPLATDIR=""
-		EXTRAMACHDEPPATH=""
-		;;
-	esac
+        case $MACHDEP in
+        darwin) 
+                EXTRAPLATDIR="\$(PLATMACDIRS)"
+                EXTRAMACHDEPPATH="\$(PLATMACPATH)"
+                ;;
+        *) 
+                EXTRAPLATDIR=""
+                EXTRAMACHDEPPATH=""
+                ;;
+        esac
 fi
 AC_MSG_RESULT($EXTRAPLATDIR)
 
@@ -555,56 +563,56 @@ AC_MSG_CHECKING(for --without-gcc)
 AC_ARG_WITH(gcc,
             AS_HELP_STRING([--without-gcc], [never use gcc]),
 [
-	case $withval in
-	no)	CC=${CC:-cc}
-		without_gcc=yes;;
-	yes)	CC=gcc
-		without_gcc=no;;
-	*)	CC=$withval
-		without_gcc=$withval;;
-	esac], [
-	case $ac_sys_system in
-	AIX*)   CC=${CC:-xlc_r}
-		without_gcc=;;
-	BeOS*)
-		case $BE_HOST_CPU in
-		ppc)
-			CC=mwcc
-			without_gcc=yes
-			BASECFLAGS="$BASECFLAGS -export pragma"
-			OPT="$OPT -O"
-			LDFLAGS="$LDFLAGS -nodup"
-			;;
-		x86)
-			CC=gcc
-			without_gcc=no
-			OPT="$OPT -O"
-			;;
-		*)
-			AC_MSG_ERROR([Unknown BeOS platform "$BE_HOST_CPU"])
-			;;
-		esac
-		AR="\$(srcdir)/Modules/ar_beos"
-		RANLIB=:
-		;;
-	*)	without_gcc=no;;
-	esac])
+        case $withval in
+        no)     CC=${CC:-cc}
+                without_gcc=yes;;
+        yes)    CC=gcc
+                without_gcc=no;;
+        *)      CC=$withval
+                without_gcc=$withval;;
+        esac], [
+        case $ac_sys_system in
+        AIX*)   CC=${CC:-xlc_r}
+                without_gcc=;;
+        BeOS*)
+                case $BE_HOST_CPU in
+                ppc)
+                        CC=mwcc
+                        without_gcc=yes
+                        BASECFLAGS="$BASECFLAGS -export pragma"
+                        OPT="$OPT -O"
+                        LDFLAGS="$LDFLAGS -nodup"
+                        ;;
+                x86)
+                        CC=gcc
+                        without_gcc=no
+                        OPT="$OPT -O"
+                        ;;
+                *)
+                        AC_MSG_ERROR([Unknown BeOS platform "$BE_HOST_CPU"])
+                        ;;
+                esac
+                AR="\$(srcdir)/Modules/ar_beos"
+                RANLIB=:
+                ;;
+        *)      without_gcc=no;;
+        esac])
 AC_MSG_RESULT($without_gcc)
 
 AC_MSG_CHECKING(for --with-icc)
 AC_ARG_WITH(icc,
             AS_HELP_STRING([--with-icc], [build with icc]),
 [
-	case $withval in
-	no)	CC=${CC:-cc}
-		with_icc=no;;
-	yes)	CC=icc
-		CXX=icpc
-		with_icc=yes;;
-	*)	CC=$withval
-		with_icc=$withval;;
-	esac], [
-	with_icc=no])
+        case $withval in
+        no)     CC=${CC:-cc}
+                with_icc=no;;
+        yes)    CC=icc
+                CXX=icpc
+                with_icc=yes;;
+        *)      CC=$withval
+                with_icc=$withval;;
+        esac], [
+        with_icc=no])
 AC_MSG_RESULT($with_icc)
 
 # If the user switches compilers, we can't believe the cache
@@ -653,7 +661,7 @@ preset_cflags="$CFLAGS"
 AC_PROG_CC
 if test ! -z "$preset_cflags"
 then
-	CFLAGS=$preset_cflags
+        CFLAGS=$preset_cflags
 fi
 
 AC_SUBST(CXX)
@@ -663,21 +671,21 @@ AC_ARG_WITH(cxx_main,
             AS_HELP_STRING([--with-cxx-main=<compiler>],
                            [compile main() and link python executable with C++ compiler]),
 [
-	
-	case $withval in
-	no)	with_cxx_main=no
-		MAINCC='$(CC)';;
-	yes)	with_cxx_main=yes
-		MAINCC='$(CXX)';;
-	*)	with_cxx_main=yes
-		MAINCC=$withval
-		if test -z "$CXX"
-		then
-			CXX=$withval
-		fi;;
-	esac], [
-	with_cxx_main=no
-	MAINCC='$(CC)'
+        
+        case $withval in
+        no)     with_cxx_main=no
+                MAINCC='$(CC)';;
+        yes)    with_cxx_main=yes
+                MAINCC='$(CXX)';;
+        *)      with_cxx_main=yes
+                MAINCC=$withval
+                if test -z "$CXX"
+                then
+                        CXX=$withval
+                fi;;
+        esac], [
+        with_cxx_main=no
+        MAINCC='$(CC)'
 ])
 AC_MSG_RESULT($with_cxx_main)
 
@@ -688,18 +696,18 @@ then
         gcc)    AC_PATH_TOOL(CXX, [g++], [g++], [notfound]) ;;
         cc)     AC_PATH_TOOL(CXX, [c++], [c++], [notfound]) ;;
         esac
-	if test "$CXX" = "notfound"
-	then
-		CXX=""
-	fi
+        if test "$CXX" = "notfound"
+        then
+                CXX=""
+        fi
 fi
 if test -z "$CXX"
 then
-	AC_CHECK_TOOLS(CXX, $CCC c++ g++ gcc CC cxx cc++ cl, notfound)
-	if test "$CXX" = "notfound"
-	then
-		CXX=""
-	fi
+        AC_CHECK_TOOLS(CXX, $CCC c++ g++ gcc CC cxx cc++ cl, notfound)
+        if test "$CXX" = "notfound"
+        then
+                CXX=""
+        fi
 fi
 if test "$preset_cxx" != "$CXX"
 then
@@ -730,11 +738,11 @@ AC_MSG_CHECKING(for --with-suffix)
 AC_ARG_WITH(suffix,
             AS_HELP_STRING([--with-suffix=.exe], [set executable suffix]),
 [
-	case $withval in
-	no)	EXEEXT=;;
-	yes)	EXEEXT=.exe;;
-	*)	EXEEXT=$withval;;
-	esac])
+        case $withval in
+        no)     EXEEXT=;;
+        yes)    EXEEXT=.exe;;
+        *)      EXEEXT=$withval;;
+        esac])
 AC_MSG_RESULT($EXEEXT)
 
 # Test whether we're running on a non-case-sensitive system, in which
@@ -750,8 +758,8 @@ then
     AC_MSG_RESULT(yes)
     BUILDEXEEXT=.exe
 else
-	AC_MSG_RESULT(no)
-	BUILDEXEEXT=$EXEEXT
+        AC_MSG_RESULT(no)
+        BUILDEXEEXT=$EXEEXT
 fi
 rmdir CaseSensitiveTestDir
 
@@ -778,7 +786,7 @@ AC_SUBST(LIBRARY)
 AC_MSG_CHECKING(LIBRARY)
 if test -z "$LIBRARY"
 then
-	LIBRARY='libpython$(VERSION).a'
+        LIBRARY='libpython$(VERSION).a'
 fi
 AC_MSG_RESULT($LIBRARY)
 
@@ -818,20 +826,20 @@ AC_SUBST(LINKCC)
 AC_MSG_CHECKING(LINKCC)
 if test -z "$LINKCC"
 then
-	LINKCC='$(PURIFY) $(MAINCC)'
-	case $ac_sys_system in
-	AIX*)
-	   exp_extra="\"\""
-	   if test $ac_sys_release -ge 5 -o \
-		   $ac_sys_release -eq 4 -a `uname -r` -ge 2 ; then
-	       exp_extra="."
-	   fi
-	   LINKCC="\$(srcdir)/Modules/makexp_aix Modules/python.exp $exp_extra \$(LIBRARY); $LINKCC";;
-	QNX*)
-	   # qcc must be used because the other compilers do not
-	   # support -N.
-	   LINKCC=qcc;;
-	esac
+        LINKCC='$(PURIFY) $(MAINCC)'
+        case $ac_sys_system in
+        AIX*)
+           exp_extra="\"\""
+           if test $ac_sys_release -ge 5 -o \
+                   $ac_sys_release -eq 4 -a `uname -r` -ge 2 ; then
+               exp_extra="."
+           fi
+           LINKCC="\$(srcdir)/Modules/makexp_aix Modules/python.exp $exp_extra \$(LIBRARY); $LINKCC";;
+        QNX*)
+           # qcc must be used because the other compilers do not
+           # support -N.
+           LINKCC=qcc;;
+        esac
 fi
 AC_MSG_RESULT($LINKCC)
 
@@ -918,53 +926,53 @@ if test $enable_shared = "yes"; then
           DLLLIBRARY='libpython$(VERSION).dll'
           ;;
     SunOS*)
-	  LDLIBRARY='libpython$(VERSION).so'
-	  BLDLIBRARY='-Wl,-R,$(LIBDIR) -L. -lpython$(VERSION)'
-	  RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-	  INSTSONAME="$LDLIBRARY".$SOVERSION
+          LDLIBRARY='libpython$(VERSION).so'
+          BLDLIBRARY='-Wl,-R,$(LIBDIR) -L. -lpython$(VERSION)'
+          RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+          INSTSONAME="$LDLIBRARY".$SOVERSION
           ;;
     Linux*|GNU*|NetBSD*|FreeBSD*|DragonFly*|OpenBSD*)
-	  LDLIBRARY='libpython$(VERSION).so'
-	  BLDLIBRARY='-L. -lpython$(VERSION)'
-	  RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-	  case $ac_sys_system in
-	      FreeBSD*)
-		SOVERSION=`echo $SOVERSION|cut -d "." -f 1`
-		;;
-	  esac
-	  INSTSONAME="$LDLIBRARY".$SOVERSION
-	  ;;
+          LDLIBRARY='libpython$(VERSION).so'
+          BLDLIBRARY='-L. -lpython$(VERSION)'
+          RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+          case $ac_sys_system in
+              FreeBSD*)
+                SOVERSION=`echo $SOVERSION|cut -d "." -f 1`
+                ;;
+          esac
+          INSTSONAME="$LDLIBRARY".$SOVERSION
+          ;;
     hp*|HP*)
-	  case `uname -m` in
-		ia64)
-			LDLIBRARY='libpython$(VERSION).so'
-			;;
-		*)
-			LDLIBRARY='libpython$(VERSION).sl'
-			;;
-	  esac
-	  BLDLIBRARY='-Wl,+b,$(LIBDIR) -L. -lpython$(VERSION)'
-	  RUNSHARED=SHLIB_PATH=`pwd`${SHLIB_PATH:+:${SHLIB_PATH}}
-	  ;;
+          case `uname -m` in
+                ia64)
+                        LDLIBRARY='libpython$(VERSION).so'
+                        ;;
+                *)
+                        LDLIBRARY='libpython$(VERSION).sl'
+                        ;;
+          esac
+          BLDLIBRARY='-Wl,+b,$(LIBDIR) -L. -lpython$(VERSION)'
+          RUNSHARED=SHLIB_PATH=`pwd`${SHLIB_PATH:+:${SHLIB_PATH}}
+          ;;
     OSF*)
-	  LDLIBRARY='libpython$(VERSION).so'
-	  BLDLIBRARY='-rpath $(LIBDIR) -L. -lpython$(VERSION)'
-	  RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-	  ;;
+          LDLIBRARY='libpython$(VERSION).so'
+          BLDLIBRARY='-rpath $(LIBDIR) -L. -lpython$(VERSION)'
+          RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+          ;;
     atheos*)
-	  LDLIBRARY='libpython$(VERSION).so'
-	  BLDLIBRARY='-L. -lpython$(VERSION)'
-	  RUNSHARED=DLL_PATH=`pwd`:${DLL_PATH:-/atheos/sys/libs:/atheos/autolnk/lib}
-	  ;;
+          LDLIBRARY='libpython$(VERSION).so'
+          BLDLIBRARY='-L. -lpython$(VERSION)'
+          RUNSHARED=DLL_PATH=`pwd`:${DLL_PATH:-/atheos/sys/libs:/atheos/autolnk/lib}
+          ;;
     Darwin*)
-    	LDLIBRARY='libpython$(VERSION).dylib'
-	BLDLIBRARY='-L. -lpython$(VERSION)'
-	RUNSHARED=DYLD_LIBRARY_PATH=`pwd`${DYLD_LIBRARY_PATH:+:${DYLD_LIBRARY_PATH}}
-	;;
+        LDLIBRARY='libpython$(VERSION).dylib'
+        BLDLIBRARY='-L. -lpython$(VERSION)'
+        RUNSHARED=DYLD_LIBRARY_PATH=`pwd`${DYLD_LIBRARY_PATH:+:${DYLD_LIBRARY_PATH}}
+        ;;
     AIX*)
-	LDLIBRARY='libpython$(VERSION).so'
-	RUNSHARED=LIBPATH=`pwd`${LIBPATH:+:${LIBPATH}}
-	;;
+        LDLIBRARY='libpython$(VERSION).so'
+        RUNSHARED=LIBPATH=`pwd`${LIBPATH:+:${LIBPATH}}
+        ;;
 
   esac
 else # shared is disabled
@@ -977,7 +985,7 @@ else # shared is disabled
 fi
 
 if test "$cross_compiling" = yes; then
-	RUNSHARED=
+        RUNSHARED=
 fi
 
 AC_MSG_RESULT($LDLIBRARY)
@@ -1016,11 +1024,11 @@ fi
 
 case $MACHDEP in
 bsdos*|hp*|HP*)
-	# install -d does not work on BSDI or HP-UX
-	if test -z "$INSTALL"
-	then
-		INSTALL="${srcdir}/install-sh -c"
-	fi
+        # install -d does not work on BSDI or HP-UX
+        if test -z "$INSTALL"
+        then
+                INSTALL="${srcdir}/install-sh -c"
+        fi
 esac
 AC_PROG_INSTALL
 AC_PROG_MKDIR_P
@@ -1028,12 +1036,12 @@ AC_PROG_MKDIR_P
 # Not every filesystem supports hard links
 AC_SUBST(LN)
 if test -z "$LN" ; then
-	case $ac_sys_system in
-		BeOS*) LN="ln -s";;
-		CYGWIN*) LN="ln -s";;
-		atheos*) LN="ln -s";;
-		*) LN=ln;;
-	esac
+        case $ac_sys_system in
+                BeOS*) LN="ln -s";;
+                CYGWIN*) LN="ln -s";;
+                atheos*) LN="ln -s";;
+                *) LN=ln;;
+        esac
 fi
 
 # Check for --with-pydebug
@@ -1072,8 +1080,8 @@ then
     case $GCC in
     yes)
         if test "$CC" != 'g++' ; then
-	    STRICT_PROTO="-Wstrict-prototypes"
-	fi
+            STRICT_PROTO="-Wstrict-prototypes"
+        fi
         # For gcc 4.x we need to use -fwrapv so lets check if its supported
         if "$CC" -v --help 2>/dev/null |grep -- -fwrapv > /dev/null; then
            WRAP="-fwrapv"
@@ -1085,29 +1093,29 @@ then
             ;;
         esac
 
-	case $ac_cv_prog_cc_g in
-	yes)
-	    if test "$Py_DEBUG" = 'true' ; then
-		# Optimization messes up debuggers, so turn it off for
-		# debug builds.
-		OPT="-g -O0 -Wall $STRICT_PROTO"
-	    else
-		OPT="-g $WRAP -O3 -Wall $STRICT_PROTO"
-	    fi
-	    ;;
-	*)
-	    OPT="-O3 -Wall $STRICT_PROTO"
-	    ;;
-	esac
-	case $ac_sys_system in
-	    SCO_SV*) OPT="$OPT -m486 -DSCO5"
-	    ;;
+        case $ac_cv_prog_cc_g in
+        yes)
+            if test "$Py_DEBUG" = 'true' ; then
+                # Optimization messes up debuggers, so turn it off for
+                # debug builds.
+                OPT="-g -O0 -Wall $STRICT_PROTO"
+            else
+                OPT="-g $WRAP -O3 -Wall $STRICT_PROTO"
+            fi
+            ;;
+        *)
+            OPT="-O3 -Wall $STRICT_PROTO"
+            ;;
         esac
-	;;
+        case $ac_sys_system in
+            SCO_SV*) OPT="$OPT -m486 -DSCO5"
+            ;;
+        esac
+        ;;
 
     *)
-	OPT="-O"
-	;;
+        OPT="-O"
+        ;;
     esac
 fi
 
@@ -1129,8 +1137,8 @@ yes)
      AC_CACHE_VAL(ac_cv_no_strict_aliasing_ok,
        AC_COMPILE_IFELSE(
          [AC_LANG_PROGRAM([[]], [[]])],
-	 [ac_cv_no_strict_aliasing_ok=yes],
-	 [ac_cv_no_strict_aliasing_ok=no]))
+         [ac_cv_no_strict_aliasing_ok=yes],
+         [ac_cv_no_strict_aliasing_ok=no]))
      CC="$ac_save_cc"
     AC_MSG_RESULT($ac_cv_no_strict_aliasing_ok)
     if test $ac_cv_no_strict_aliasing_ok = yes
@@ -1148,9 +1156,9 @@ yes)
     esac
 
     case $ac_sys_system in
-	SCO_SV*)
-	    BASECFLAGS="$BASECFLAGS -m486 -DSCO5"
-	    ;;
+        SCO_SV*)
+            BASECFLAGS="$BASECFLAGS -m486 -DSCO5"
+            ;;
     # is there any other compiler on Darwin besides gcc?
     Darwin*)
         # -Wno-long-double, -no-cpp-precomp, and -mno-fused-madd
@@ -1278,23 +1286,23 @@ yes)
 
         # end of Darwin* tests
         ;;
-	OSF*)
-	    BASECFLAGS="$BASECFLAGS -mieee"
-	    ;;
+        OSF*)
+            BASECFLAGS="$BASECFLAGS -mieee"
+            ;;
     esac
     ;;
 
 *)
     case $ac_sys_system in
     OpenUNIX*|UnixWare*)
-	BASECFLAGS="$BASECFLAGS -K pentium,host,inline,loop_unroll,alloca "
-	;;
+        BASECFLAGS="$BASECFLAGS -K pentium,host,inline,loop_unroll,alloca "
+        ;;
     OSF*)
-	BASECFLAGS="$BASECFLAGS -ieee -std"
-    	;;
+        BASECFLAGS="$BASECFLAGS -ieee -std"
+        ;;
     SCO_SV*)
-	BASECFLAGS="$BASECFLAGS -belf -Ki486 -DSCO5"
-	;;
+        BASECFLAGS="$BASECFLAGS -belf -Ki486 -DSCO5"
+        ;;
     esac
     ;;
 esac
@@ -1314,7 +1322,7 @@ fi
 
 if test "$ac_arch_flags"
 then
-	BASECFLAGS="$BASECFLAGS $ac_arch_flags"
+        BASECFLAGS="$BASECFLAGS $ac_arch_flags"
 fi
 
 # disable check for icc since it seems to pass, but generates a warning
@@ -1336,19 +1344,19 @@ CC="$ac_save_cc"])
 AC_MSG_RESULT($ac_cv_opt_olimit_ok)
 if test $ac_cv_opt_olimit_ok = yes; then
     case $ac_sys_system in
-	# XXX is this branch needed? On MacOSX 10.2.2 the result of the
-	# olimit_ok test is "no".  Is it "yes" in some other Darwin-esque
-	# environment?
+        # XXX is this branch needed? On MacOSX 10.2.2 the result of the
+        # olimit_ok test is "no".  Is it "yes" in some other Darwin-esque
+        # environment?
         Darwin*)
-	    ;;
+            ;;
         # XXX thankfully this useless troublemaker of a flag has been
         # eradicated in the 3.x line.  For now, make sure it isn't picked
         # up by any of our other platforms that use CC.
         AIX*|SunOS*|HP-UX*|IRIX*)
             ;;
         *)
-	    BASECFLAGS="$BASECFLAGS -OPT:Olimit=0"
-	    ;;
+            BASECFLAGS="$BASECFLAGS -OPT:Olimit=0"
+            ;;
     esac
 else
   AC_MSG_CHECKING(whether $CC accepts -Olimit 1500)
@@ -1538,9 +1546,9 @@ case $CC in
         then
           LLVM_PROF_ERR=yes
           if test "${REQUIRE_PGO}" = "yes"
-	  then
-	    AC_MSG_ERROR([llvm-profdata is required for a --enable-optimizations build but could not be found.])
-	  fi
+          then
+            AC_MSG_ERROR([llvm-profdata is required for a --enable-optimizations build but could not be found.])
+          fi
         fi
         ;;
       *)
@@ -1763,6 +1771,9 @@ AC_MSG_RESULT($was_it_defined)
 
 # Check whether using makedev requires defining _OSF_SOURCE
 AC_MSG_CHECKING(for makedev)
+# AROS: wrapped in AC_CACHE_VAL so that cross builds can pre-seed the
+# answer in config.site.
+AC_CACHE_VAL(ac_cv_has_makedev, [
 AC_LINK_IFELSE([AC_LANG_PROGRAM([[
 #if defined(MAJOR_IN_MKDEV)
 #include <sys/mkdev.h>
@@ -1785,6 +1796,7 @@ if test "$ac_cv_has_makedev" = "no"; then
         AC_DEFINE(_OSF_SOURCE, 1, [Define _OSF_SOURCE to get the makedev macro.])
     fi
 fi
+])
 AC_MSG_RESULT($ac_cv_has_makedev)
 if test "$ac_cv_has_makedev" = "yes"; then
     AC_DEFINE(HAVE_MAKEDEV, 1, [Define this if you have the makedev macro.])
@@ -1929,7 +1941,7 @@ AC_MSG_CHECKING(whether to enable large file support)
 if test "$have_long_long" = yes
 then
 if test "$ac_cv_sizeof_off_t" -gt "$ac_cv_sizeof_long" -a \
-	"$ac_cv_sizeof_long_long" -ge "$ac_cv_sizeof_off_t"; then
+        "$ac_cv_sizeof_long_long" -ge "$ac_cv_sizeof_off_t"; then
   AC_DEFINE(HAVE_LARGEFILE_SUPPORT, 1, 
   [Defined to enable large file support when an off_t is bigger than a long
    and long long is available and at least as big as an off_t. You may need
@@ -1982,24 +1994,24 @@ AC_ARG_ENABLE(toolbox-glue,
 
 if test -z "$enable_toolbox_glue"
 then 
-	case $ac_sys_system/$ac_sys_release in
-	Darwin/*)
-		enable_toolbox_glue="yes";;
-	*)
-		enable_toolbox_glue="no";;
-	esac
+        case $ac_sys_system/$ac_sys_release in
+        Darwin/*)
+                enable_toolbox_glue="yes";;
+        *)
+                enable_toolbox_glue="no";;
+        esac
 fi
 case "$enable_toolbox_glue" in
 yes)
-	extra_machdep_objs="Python/mactoolboxglue.o"
-	extra_undefs="-u _PyMac_Error"
-	AC_DEFINE(USE_TOOLBOX_OBJECT_GLUE, 1,
+        extra_machdep_objs="Python/mactoolboxglue.o"
+        extra_undefs="-u _PyMac_Error"
+        AC_DEFINE(USE_TOOLBOX_OBJECT_GLUE, 1,
          [Define if you want to use MacPython modules on MacOSX in unix-Python.])
-	;;
+        ;;
 *)
-	extra_machdep_objs=""
-	extra_undefs=""
-	;;
+        extra_machdep_objs=""
+        extra_undefs=""
+        ;;
 esac
 AC_MSG_RESULT($enable_toolbox_glue)
 
@@ -2020,7 +2032,7 @@ case $ac_sys_system/$ac_sys_release in
   Darwin/@<:@01567@:>@\..*) 
     LIBTOOL_CRUFT="-framework System -lcc_dynamic"
     if test "${enable_universalsdk}"; then
-	    :
+            :
     else
         LIBTOOL_CRUFT="${LIBTOOL_CRUFT} -arch_only `/usr/bin/arch`"
     fi
@@ -2039,37 +2051,37 @@ case $ac_sys_system/$ac_sys_release in
     int main(int argc, char*argv[])
     {
       if (sizeof(long) == 4) {
-    	  return 0;
+          return 0;
       } else {
-      	  return 1;
+          return 1;
       }
     }
     ]])],[ac_osx_32bit=yes],[ac_osx_32bit=no],[ac_osx_32bit=yes])
     
     if test "${ac_osx_32bit}" = "yes"; then
-    	case `/usr/bin/arch` in
-    	i386) 
-    		MACOSX_DEFAULT_ARCH="i386" 
-    		;;
-    	ppc) 
-    		MACOSX_DEFAULT_ARCH="ppc" 
-    		;;
-    	*)
-    		AC_MSG_ERROR([Unexpected output of 'arch' on OSX])
-    		;;
-    	esac
+        case `/usr/bin/arch` in
+        i386) 
+                MACOSX_DEFAULT_ARCH="i386" 
+                ;;
+        ppc) 
+                MACOSX_DEFAULT_ARCH="ppc" 
+                ;;
+        *)
+                AC_MSG_ERROR([Unexpected output of 'arch' on OSX])
+                ;;
+        esac
     else
-    	case `/usr/bin/arch` in
-    	i386) 
-    		MACOSX_DEFAULT_ARCH="x86_64" 
-    		;;
-    	ppc) 
-    		MACOSX_DEFAULT_ARCH="ppc64" 
-    		;;
-    	*)
-    		AC_MSG_ERROR([Unexpected output of 'arch' on OSX])
-    		;;
-    	esac
+        case `/usr/bin/arch` in
+        i386) 
+                MACOSX_DEFAULT_ARCH="x86_64" 
+                ;;
+        ppc) 
+                MACOSX_DEFAULT_ARCH="ppc64" 
+                ;;
+        *)
+                AC_MSG_ERROR([Unexpected output of 'arch' on OSX])
+                ;;
+        esac
 
     fi
 
@@ -2081,33 +2093,33 @@ esac
 AC_MSG_CHECKING(for --enable-framework)
 if test "$enable_framework"
 then
-	BASECFLAGS="$BASECFLAGS -fno-common -dynamic"
-	# -F. is needed to allow linking to the framework while 
-	# in the build location.
-	AC_DEFINE(WITH_NEXT_FRAMEWORK, 1, 
+        BASECFLAGS="$BASECFLAGS -fno-common -dynamic"
+        # -F. is needed to allow linking to the framework while 
+        # in the build location.
+        AC_DEFINE(WITH_NEXT_FRAMEWORK, 1, 
          [Define if you want to produce an OpenStep/Rhapsody framework
          (shared library plus accessory files).])
-	AC_MSG_RESULT(yes)
-	if test $enable_shared = "yes"
-	then
-		AC_MSG_ERROR([Specifying both --enable-shared and --enable-framework is not supported, use only --enable-framework instead. See Mac/README.])
-	fi
+        AC_MSG_RESULT(yes)
+        if test $enable_shared = "yes"
+        then
+                AC_MSG_ERROR([Specifying both --enable-shared and --enable-framework is not supported, use only --enable-framework instead. See Mac/README.])
+        fi
 else
-	AC_MSG_RESULT(no)
+        AC_MSG_RESULT(no)
 fi
 
 AC_MSG_CHECKING(for dyld)
 case $ac_sys_system/$ac_sys_release in
   Darwin/*)
-  	AC_DEFINE(WITH_DYLD, 1, 
+        AC_DEFINE(WITH_DYLD, 1, 
         [Define if you want to use the new-style (Openstep, Rhapsody, MacOS)
          dynamic linker (dyld) instead of the old-style (NextStep) dynamic
          linker (rld). Dyld is necessary to support frameworks.])
-  	AC_MSG_RESULT(always on for Darwin)
-  	;;
+        AC_MSG_RESULT(always on for Darwin)
+        ;;
   *)
-	AC_MSG_RESULT(no)
-	;;
+        AC_MSG_RESULT(no)
+        ;;
 esac
 
 # Set info about shared libraries.
@@ -2122,27 +2134,27 @@ AC_SUBST(LINKFORSHARED)
 AC_MSG_CHECKING(SO)
 if test -z "$SO"
 then
-	case $ac_sys_system in
-	hp*|HP*)
-		case `uname -m` in
-			ia64) SO=.so;;
-	  		*)    SO=.sl;;
-		esac
-		;;
-	CYGWIN*)   SO=.dll;;
-	*)	   SO=.so;;
-	esac
+        case $ac_sys_system in
+        hp*|HP*)
+                case `uname -m` in
+                        ia64) SO=.so;;
+                        *)    SO=.sl;;
+                esac
+                ;;
+        CYGWIN*)   SO=.dll;;
+        *)         SO=.so;;
+        esac
 else
-	# this might also be a termcap variable, see #610332
+        # this might also be a termcap variable, see #610332
         echo
         echo '====================================================================='
         echo '+                                                                   +'
-	echo '+ WARNING: You have set SO in your environment.                     +'
+        echo '+ WARNING: You have set SO in your environment.                     +'
         echo '+ Do you really mean to change the extension for shared libraries?  +'
         echo '+ Continuing in 10 seconds to let you to ponder.                    +'
         echo '+                                                                   +'
         echo '====================================================================='
-	sleep 10
+        sleep 10
 fi
 AC_MSG_RESULT($SO)
 
@@ -2154,144 +2166,144 @@ AC_DEFINE_UNQUOTED(SHLIB_EXT, "$SO", [Define this to be extension of shared libr
 AC_MSG_CHECKING(LDSHARED)
 if test -z "$LDSHARED"
 then
-	case $ac_sys_system/$ac_sys_release in
-	AIX*)
-		BLDSHARED="Modules/ld_so_aix \$(CC) -bI:Modules/python.exp"
-		LDSHARED="\$(BINLIBDEST)/config/ld_so_aix \$(CC) -bI:\$(BINLIBDEST)/config/python.exp"
-		;;
-	BeOS*)
-		BLDSHARED="\$(srcdir)/Modules/ld_so_beos $LDLIBRARY"
-		LDSHARED="\$(BINLIBDEST)/config/ld_so_beos \$(LIBDIR)/$LDLIBRARY"
-		;;
-	IRIX/5*) LDSHARED="ld -shared";;
-	IRIX*/6*) LDSHARED="ld ${SGI_ABI} -shared -all";;
-	SunOS/5*) 
-		if test "$GCC" = "yes" ; then
-			LDSHARED='$(CC) -shared'
-			LDCXXSHARED='$(CXX) -shared'
-		else
-			LDSHARED='$(CC) -G'
-			LDCXXSHARED='$(CXX) -G'
-		fi ;;
-	hp*|HP*)
-		if test "$GCC" = "yes" ; then
-			LDSHARED='$(CC) -shared'
-			LDCXXSHARED='$(CXX) -shared'
-		else
-			LDSHARED='ld -b'
-		fi ;;
-	OSF*) LDSHARED="ld -shared -expect_unresolved \"*\"";;
-	Darwin/1.3*)
-		LDSHARED='$(CC) -bundle'
-		LDCXXSHARED='$(CXX) -bundle'
-		if test "$enable_framework" ; then
-			# Link against the framework. All externals should be defined.
-			BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-			LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-			LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-		else
-			# No framework. Ignore undefined symbols, assuming they come from Python
-			LDSHARED="$LDSHARED -undefined suppress"
-			LDCXXSHARED="$LDCXXSHARED -undefined suppress"
-		fi ;;
-	Darwin/1.4*|Darwin/5.*|Darwin/6.*)
-		LDSHARED='$(CC) -bundle'
-		LDCXXSHARED='$(CXX) -bundle'
-		if test "$enable_framework" ; then
-			# Link against the framework. All externals should be defined.
-			BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-			LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-			LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-		else
-			# No framework, use the Python app as bundle-loader
-			BLDSHARED="$LDSHARED "'-bundle_loader $(BUILDPYTHON)'
-			LDSHARED="$LDSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
-			LDCXXSHARED="$LDCXXSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
-		fi ;;
-	Darwin/*)
-		# Use -undefined dynamic_lookup whenever possible (10.3 and later).
-		# This allows an extension to be used in any Python
+        case $ac_sys_system/$ac_sys_release in
+        AIX*)
+                BLDSHARED="Modules/ld_so_aix \$(CC) -bI:Modules/python.exp"
+                LDSHARED="\$(BINLIBDEST)/config/ld_so_aix \$(CC) -bI:\$(BINLIBDEST)/config/python.exp"
+                ;;
+        BeOS*)
+                BLDSHARED="\$(srcdir)/Modules/ld_so_beos $LDLIBRARY"
+                LDSHARED="\$(BINLIBDEST)/config/ld_so_beos \$(LIBDIR)/$LDLIBRARY"
+                ;;
+        IRIX/5*) LDSHARED="ld -shared";;
+        IRIX*/6*) LDSHARED="ld ${SGI_ABI} -shared -all";;
+        SunOS/5*) 
+                if test "$GCC" = "yes" ; then
+                        LDSHARED='$(CC) -shared'
+                        LDCXXSHARED='$(CXX) -shared'
+                else
+                        LDSHARED='$(CC) -G'
+                        LDCXXSHARED='$(CXX) -G'
+                fi ;;
+        hp*|HP*)
+                if test "$GCC" = "yes" ; then
+                        LDSHARED='$(CC) -shared'
+                        LDCXXSHARED='$(CXX) -shared'
+                else
+                        LDSHARED='ld -b'
+                fi ;;
+        OSF*) LDSHARED="ld -shared -expect_unresolved \"*\"";;
+        Darwin/1.3*)
+                LDSHARED='$(CC) -bundle'
+                LDCXXSHARED='$(CXX) -bundle'
+                if test "$enable_framework" ; then
+                        # Link against the framework. All externals should be defined.
+                        BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                        LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                        LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                else
+                        # No framework. Ignore undefined symbols, assuming they come from Python
+                        LDSHARED="$LDSHARED -undefined suppress"
+                        LDCXXSHARED="$LDCXXSHARED -undefined suppress"
+                fi ;;
+        Darwin/1.4*|Darwin/5.*|Darwin/6.*)
+                LDSHARED='$(CC) -bundle'
+                LDCXXSHARED='$(CXX) -bundle'
+                if test "$enable_framework" ; then
+                        # Link against the framework. All externals should be defined.
+                        BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                        LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                        LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                else
+                        # No framework, use the Python app as bundle-loader
+                        BLDSHARED="$LDSHARED "'-bundle_loader $(BUILDPYTHON)'
+                        LDSHARED="$LDSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
+                        LDCXXSHARED="$LDCXXSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
+                fi ;;
+        Darwin/*)
+                # Use -undefined dynamic_lookup whenever possible (10.3 and later).
+                # This allows an extension to be used in any Python
 
-		dep_target_major=`echo ${MACOSX_DEPLOYMENT_TARGET} | \
-				sed 's/\([[0-9]]*\)\.\([[0-9]]*\).*/\1/'`
-		dep_target_minor=`echo ${MACOSX_DEPLOYMENT_TARGET} | \
-				sed 's/\([[0-9]]*\)\.\([[0-9]]*\).*/\2/'`
-		if test ${dep_target_major} -eq 10 && \
-		   test ${dep_target_minor} -le 2
-		then
-			# building for OS X 10.0 through 10.2
-			LDSHARED='$(CC) -bundle'
-			LDCXXSHARED='$(CXX) -bundle'
-			if test "$enable_framework" ; then
-				# Link against the framework. All externals should be defined.
-				BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-				LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-				LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-			else
-				# No framework, use the Python app as bundle-loader
-				BLDSHARED="$LDSHARED "'-bundle_loader $(BUILDPYTHON)'
-				LDSHARED="$LDSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
-				LDCXXSHARED="$LDCXXSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
-			fi
-		else
-			# building for OS X 10.3 and later
-			LDSHARED='$(CC) -bundle -undefined dynamic_lookup'
-			LDCXXSHARED='$(CXX) -bundle -undefined dynamic_lookup'
-			BLDSHARED="$LDSHARED"
-		fi
-		;;
-	Linux*|GNU*|QNX*)
-		LDSHARED='$(CC) -shared'
-		LDCXXSHARED='$(CXX) -shared';;
-	BSD/OS*/4*)
-		LDSHARED="gcc -shared"
-		LDCXXSHARED="g++ -shared";;
-	FreeBSD*)
-		if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
-		then
-			LDSHARED='$(CC) -shared'
-			LDCXXSHARED='$(CXX) -shared'
-		else
-			LDSHARED="ld -Bshareable"
-		fi;;
-	OpenBSD*)
-		if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
-		then
-				LDSHARED='$(CC) -shared $(CCSHARED)'
-				LDCXXSHARED='$(CXX) -shared $(CCSHARED)'
-		else
-				case `uname -r` in
-				[[01]].* | 2.[[0-7]] | 2.[[0-7]].*)
-				   LDSHARED="ld -Bshareable ${LDFLAGS}"
-				   ;;
-				*)
-				   LDSHARED='$(CC) -shared $(CCSHARED)'
-				   LDCXXSHARED='$(CXX) -shared $(CCSHARED)'
-				   ;;
-				esac
-		fi;;
-	NetBSD*|DragonFly*)
-		LDSHARED='$(CC) -shared'
-		LDCXXSHARED='$(CXX) -shared';;
-	OpenUNIX*|UnixWare*)
-		if test "$GCC" = "yes" ; then
-			LDSHARED='$(CC) -shared'
-			LDCXXSHARED='$(CXX) -shared'
-		else
-			LDSHARED='$(CC) -G'
-			LDCXXSHARED='$(CXX) -G'
-		fi;;
-	SCO_SV*)
-		LDSHARED='$(CC) -Wl,-G,-Bexport'
-		LDCXXSHARED='$(CXX) -Wl,-G,-Bexport';;
-	CYGWIN*)
-		LDSHARED="gcc -shared -Wl,--enable-auto-image-base"
-		LDCXXSHARED="g++ -shared -Wl,--enable-auto-image-base";;
-	atheos*)
-		LDSHARED="gcc -shared"
-		LDCXXSHARED="g++ -shared";;
-	*)	LDSHARED="ld";;
-	esac
+                dep_target_major=`echo ${MACOSX_DEPLOYMENT_TARGET} | \
+                                sed 's/\([[0-9]]*\)\.\([[0-9]]*\).*/\1/'`
+                dep_target_minor=`echo ${MACOSX_DEPLOYMENT_TARGET} | \
+                                sed 's/\([[0-9]]*\)\.\([[0-9]]*\).*/\2/'`
+                if test ${dep_target_major} -eq 10 && \
+                   test ${dep_target_minor} -le 2
+                then
+                        # building for OS X 10.0 through 10.2
+                        LDSHARED='$(CC) -bundle'
+                        LDCXXSHARED='$(CXX) -bundle'
+                        if test "$enable_framework" ; then
+                                # Link against the framework. All externals should be defined.
+                                BLDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                                LDSHARED="$LDSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                                LDCXXSHARED="$LDCXXSHARED "'$(PYTHONFRAMEWORKPREFIX)/$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                        else
+                                # No framework, use the Python app as bundle-loader
+                                BLDSHARED="$LDSHARED "'-bundle_loader $(BUILDPYTHON)'
+                                LDSHARED="$LDSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
+                                LDCXXSHARED="$LDCXXSHARED "'-bundle_loader $(BINDIR)/python$(VERSION)$(EXE)'
+                        fi
+                else
+                        # building for OS X 10.3 and later
+                        LDSHARED='$(CC) -bundle -undefined dynamic_lookup'
+                        LDCXXSHARED='$(CXX) -bundle -undefined dynamic_lookup'
+                        BLDSHARED="$LDSHARED"
+                fi
+                ;;
+        Linux*|GNU*|QNX*)
+                LDSHARED='$(CC) -shared'
+                LDCXXSHARED='$(CXX) -shared';;
+        BSD/OS*/4*)
+                LDSHARED="gcc -shared"
+                LDCXXSHARED="g++ -shared";;
+        FreeBSD*)
+                if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
+                then
+                        LDSHARED='$(CC) -shared'
+                        LDCXXSHARED='$(CXX) -shared'
+                else
+                        LDSHARED="ld -Bshareable"
+                fi;;
+        OpenBSD*)
+                if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
+                then
+                                LDSHARED='$(CC) -shared $(CCSHARED)'
+                                LDCXXSHARED='$(CXX) -shared $(CCSHARED)'
+                else
+                                case `uname -r` in
+                                [[01]].* | 2.[[0-7]] | 2.[[0-7]].*)
+                                   LDSHARED="ld -Bshareable ${LDFLAGS}"
+                                   ;;
+                                *)
+                                   LDSHARED='$(CC) -shared $(CCSHARED)'
+                                   LDCXXSHARED='$(CXX) -shared $(CCSHARED)'
+                                   ;;
+                                esac
+                fi;;
+        NetBSD*|DragonFly*)
+                LDSHARED='$(CC) -shared'
+                LDCXXSHARED='$(CXX) -shared';;
+        OpenUNIX*|UnixWare*)
+                if test "$GCC" = "yes" ; then
+                        LDSHARED='$(CC) -shared'
+                        LDCXXSHARED='$(CXX) -shared'
+                else
+                        LDSHARED='$(CC) -G'
+                        LDCXXSHARED='$(CXX) -G'
+                fi;;
+        SCO_SV*)
+                LDSHARED='$(CC) -Wl,-G,-Bexport'
+                LDCXXSHARED='$(CXX) -Wl,-G,-Bexport';;
+        CYGWIN*)
+                LDSHARED="gcc -shared -Wl,--enable-auto-image-base"
+                LDCXXSHARED="g++ -shared -Wl,--enable-auto-image-base";;
+        atheos*)
+                LDSHARED="gcc -shared"
+                LDCXXSHARED="g++ -shared";;
+        *)      LDSHARED="ld";;
+        esac
 fi
 AC_MSG_RESULT($LDSHARED)
 LDCXXSHARED=${LDCXXSHARED-$LDSHARED}
@@ -2301,36 +2313,36 @@ BLDSHARED=${BLDSHARED-$LDSHARED}
 AC_MSG_CHECKING(CCSHARED)
 if test -z "$CCSHARED"
 then
-	case $ac_sys_system/$ac_sys_release in
-	SunOS*) if test "$GCC" = yes;
-		then CCSHARED="-fPIC";
-		elif test `uname -p` = sparc;
-		then CCSHARED="-xcode=pic32";
-		else CCSHARED="-Kpic";
-		fi;;
-	hp*|HP*) if test "$GCC" = yes;
-		 then CCSHARED="-fPIC";
-		 else CCSHARED="+z";
-		 fi;;
-	Linux*|GNU*) CCSHARED="-fPIC";;
-	BSD/OS*/4*) CCSHARED="-fpic";;
-	FreeBSD*|NetBSD*|OpenBSD*|DragonFly*) CCSHARED="-fPIC";;
-	OpenUNIX*|UnixWare*)
-		if test "$GCC" = "yes"
-		then CCSHARED="-fPIC"
-		else CCSHARED="-KPIC"
-		fi;;
-	SCO_SV*)
-		if test "$GCC" = "yes"
-		then CCSHARED="-fPIC"
-		else CCSHARED="-Kpic -belf"
-		fi;;
-	IRIX*/6*)  case $CC in
-		   *gcc*) CCSHARED="-shared";;
-		   *) CCSHARED="";;
-		   esac;;
-	atheos*) CCSHARED="-fPIC";;
-	esac
+        case $ac_sys_system/$ac_sys_release in
+        SunOS*) if test "$GCC" = yes;
+                then CCSHARED="-fPIC";
+                elif test `uname -p` = sparc;
+                then CCSHARED="-xcode=pic32";
+                else CCSHARED="-Kpic";
+                fi;;
+        hp*|HP*) if test "$GCC" = yes;
+                 then CCSHARED="-fPIC";
+                 else CCSHARED="+z";
+                 fi;;
+        Linux*|GNU*) CCSHARED="-fPIC";;
+        BSD/OS*/4*) CCSHARED="-fpic";;
+        FreeBSD*|NetBSD*|OpenBSD*|DragonFly*) CCSHARED="-fPIC";;
+        OpenUNIX*|UnixWare*)
+                if test "$GCC" = "yes"
+                then CCSHARED="-fPIC"
+                else CCSHARED="-KPIC"
+                fi;;
+        SCO_SV*)
+                if test "$GCC" = "yes"
+                then CCSHARED="-fPIC"
+                else CCSHARED="-Kpic -belf"
+                fi;;
+        IRIX*/6*)  case $CC in
+                   *gcc*) CCSHARED="-shared";;
+                   *) CCSHARED="";;
+                   esac;;
+        atheos*) CCSHARED="-fPIC";;
+        esac
 fi
 AC_MSG_RESULT($CCSHARED)
 # LINKFORSHARED are the flags passed to the $(CC) command that links
@@ -2338,57 +2350,57 @@ AC_MSG_RESULT($CCSHARED)
 AC_MSG_CHECKING(LINKFORSHARED)
 if test -z "$LINKFORSHARED"
 then
-	case $ac_sys_system/$ac_sys_release in
-	AIX*)	LINKFORSHARED='-Wl,-bE:Modules/python.exp -lld';;
-	hp*|HP*)
-	    LINKFORSHARED="-Wl,-E -Wl,+s";;
-#	    LINKFORSHARED="-Wl,-E -Wl,+s -Wl,+b\$(BINLIBDEST)/lib-dynload";;
-	BSD/OS/4*) LINKFORSHARED="-Xlinker -export-dynamic";;
-	Linux*|GNU*) LINKFORSHARED="-Xlinker -export-dynamic";;
-	# -u libsys_s pulls in all symbols in libsys
-	Darwin/*) 
-		# -u _PyMac_Error is needed to pull in the mac toolbox glue,
-		# which is
-		# not used by the core itself but which needs to be in the core so
-		# that dynamically loaded extension modules have access to it.
-		# -prebind is no longer used, because it actually seems to give a
-		# slowdown in stead of a speedup, maybe due to the large number of
-		# dynamic loads Python does.
+        case $ac_sys_system/$ac_sys_release in
+        AIX*)   LINKFORSHARED='-Wl,-bE:Modules/python.exp -lld';;
+        hp*|HP*)
+            LINKFORSHARED="-Wl,-E -Wl,+s";;
+#           LINKFORSHARED="-Wl,-E -Wl,+s -Wl,+b\$(BINLIBDEST)/lib-dynload";;
+        BSD/OS/4*) LINKFORSHARED="-Xlinker -export-dynamic";;
+        Linux*|GNU*) LINKFORSHARED="-Xlinker -export-dynamic";;
+        # -u libsys_s pulls in all symbols in libsys
+        Darwin/*) 
+                # -u _PyMac_Error is needed to pull in the mac toolbox glue,
+                # which is
+                # not used by the core itself but which needs to be in the core so
+                # that dynamically loaded extension modules have access to it.
+                # -prebind is no longer used, because it actually seems to give a
+                # slowdown in stead of a speedup, maybe due to the large number of
+                # dynamic loads Python does.
 
-		LINKFORSHARED="$extra_undefs"
-		if test "$enable_framework"
-		then
-			LINKFORSHARED="$LINKFORSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
-		fi
-		LINKFORSHARED="$LINKFORSHARED";;
-	OpenUNIX*|UnixWare*) LINKFORSHARED="-Wl,-Bexport";;
-	SCO_SV*) LINKFORSHARED="-Wl,-Bexport";;
-	ReliantUNIX*) LINKFORSHARED="-W1 -Blargedynsym";;
-	FreeBSD*|NetBSD*|OpenBSD*|DragonFly*) 
-		if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
-		then
-			LINKFORSHARED="-Wl,--export-dynamic"
-		fi;;
-	SunOS/5*) case $CC in
-		  *gcc*)
-		    if $CC -Xlinker --help 2>&1 | grep export-dynamic >/dev/null
-		    then
-			LINKFORSHARED="-Xlinker --export-dynamic"
-		    fi;;
-		  esac;;
-	CYGWIN*)
-		if test $enable_shared = "no"
-		then
-			LINKFORSHARED='-Wl,--out-implib=$(LDLIBRARY)'
-		fi;;
-	QNX*)
-		# -Wl,-E causes the symbols to be added to the dynamic
-		# symbol table so that they can be found when a module
-		# is loaded.  -N 2048K causes the stack size to be set
-		# to 2048 kilobytes so that the stack doesn't overflow
-		# when running test_compile.py.
-		LINKFORSHARED='-Wl,-E -N 2048K';;
-	esac
+                LINKFORSHARED="$extra_undefs"
+                if test "$enable_framework"
+                then
+                        LINKFORSHARED="$LINKFORSHARED "'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)'
+                fi
+                LINKFORSHARED="$LINKFORSHARED";;
+        OpenUNIX*|UnixWare*) LINKFORSHARED="-Wl,-Bexport";;
+        SCO_SV*) LINKFORSHARED="-Wl,-Bexport";;
+        ReliantUNIX*) LINKFORSHARED="-W1 -Blargedynsym";;
+        FreeBSD*|NetBSD*|OpenBSD*|DragonFly*) 
+                if [[ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]]
+                then
+                        LINKFORSHARED="-Wl,--export-dynamic"
+                fi;;
+        SunOS/5*) case $CC in
+                  *gcc*)
+                    if $CC -Xlinker --help 2>&1 | grep export-dynamic >/dev/null
+                    then
+                        LINKFORSHARED="-Xlinker --export-dynamic"
+                    fi;;
+                  esac;;
+        CYGWIN*)
+                if test $enable_shared = "no"
+                then
+                        LINKFORSHARED='-Wl,--out-implib=$(LDLIBRARY)'
+                fi;;
+        QNX*)
+                # -Wl,-E causes the symbols to be added to the dynamic
+                # symbol table so that they can be found when a module
+                # is loaded.  -N 2048K causes the stack size to be set
+                # to 2048 kilobytes so that the stack doesn't overflow
+                # when running test_compile.py.
+                LINKFORSHARED='-Wl,-E -N 2048K';;
+        esac
 fi
 AC_MSG_RESULT($LINKFORSHARED)
 
@@ -2397,14 +2409,14 @@ AC_SUBST(CFLAGSFORSHARED)
 AC_MSG_CHECKING(CFLAGSFORSHARED)
 if test ! "$LIBRARY" = "$LDLIBRARY"
 then
-	case $ac_sys_system in
-	CYGWIN*)
-		# Cygwin needs CCSHARED when building extension DLLs
-		# but not when building the interpreter DLL.
-		CFLAGSFORSHARED='';;
-	*)
-		CFLAGSFORSHARED='$(CCSHARED)'
-	esac
+        case $ac_sys_system in
+        CYGWIN*)
+                # Cygwin needs CCSHARED when building extension DLLs
+                # but not when building the interpreter DLL.
+                CFLAGSFORSHARED='';;
+        *)
+                CFLAGSFORSHARED='$(CCSHARED)'
+        esac
 fi
 AC_MSG_RESULT($CFLAGSFORSHARED)
 
@@ -2419,46 +2431,46 @@ AC_MSG_RESULT($CFLAGSFORSHARED)
 AC_SUBST(SHLIBS)
 AC_MSG_CHECKING(SHLIBS)
 case "$ac_sys_system" in
-	*)
-		SHLIBS='$(LIBS)';;
+        *)
+                SHLIBS='$(LIBS)';;
 esac
 AC_MSG_RESULT($SHLIBS)
 
 
 # checks for libraries
-AC_CHECK_LIB(dl, dlopen)	# Dynamic linking for SunOS/Solaris and SYSV
-AC_CHECK_LIB(dld, shl_load)	# Dynamic linking for HP-UX
+AC_CHECK_LIB(dl, dlopen)        # Dynamic linking for SunOS/Solaris and SYSV
+AC_CHECK_LIB(dld, shl_load)     # Dynamic linking for HP-UX
 
 # only check for sem_init if thread support is requested
 if test "$with_threads" = "yes" -o -z "$with_threads"; then
     AC_SEARCH_LIBS(sem_init, pthread rt posix4) # 'Real Time' functions on Solaris
-						# posix4 on Solaris 2.6
-						# pthread (first!) on Linux
+                                                # posix4 on Solaris 2.6
+                                                # pthread (first!) on Linux
 fi
 
 # check if we need libintl for locale functions
 AC_CHECK_LIB(intl, textdomain,
-	AC_DEFINE(WITH_LIBINTL, 1,
-	[Define to 1 if libintl is needed for locale functions.]))
+        AC_DEFINE(WITH_LIBINTL, 1,
+        [Define to 1 if libintl is needed for locale functions.]))
 AC_SEARCH_LIBS(bind_textdomain_codeset, intl,
-	AC_DEFINE(HAVE_BIND_TEXTDOMAIN_CODESET, 1,
-	[Define to 1 if bind_textdomain_codeset is available.]))
+        AC_DEFINE(HAVE_BIND_TEXTDOMAIN_CODESET, 1,
+        [Define to 1 if bind_textdomain_codeset is available.]))
 
 # checks for system dependent C++ extensions support
 case "$ac_sys_system" in
-	AIX*)	AC_MSG_CHECKING(for genuine AIX C++ extensions support)
-		AC_LINK_IFELSE([
-		  AC_LANG_PROGRAM([[#include <load.h>]],
-				  [[loadAndInit("", 0, "")]])
-		],[
-		  AC_DEFINE(AIX_GENUINE_CPLUSPLUS, 1,
+        AIX*)   AC_MSG_CHECKING(for genuine AIX C++ extensions support)
+                AC_LINK_IFELSE([
+                  AC_LANG_PROGRAM([[#include <load.h>]],
+                                  [[loadAndInit("", 0, "")]])
+                ],[
+                  AC_DEFINE(AIX_GENUINE_CPLUSPLUS, 1,
                       [Define for AIX if your compiler is a genuine IBM xlC/xlC_r
                        and you want support for AIX C++ shared extension modules.])
-		  AC_MSG_RESULT(yes)
-		],[
-		  AC_MSG_RESULT(no)
-		]);;
-	*) ;;
+                  AC_MSG_RESULT(yes)
+                ],[
+                  AC_MSG_RESULT(no)
+                ]);;
+        *) ;;
 esac
 
 # Most SVR4 platforms (e.g. Solaris) need -lsocket and -lnsl.
@@ -2567,11 +2579,11 @@ fi
 AC_MSG_RESULT($with_signal_module)
 
 if test "${with_signal_module}" = "yes"; then
-	USE_SIGNAL_MODULE=""
-	SIGNAL_OBJS=""
+        USE_SIGNAL_MODULE=""
+        SIGNAL_OBJS=""
 else
-	USE_SIGNAL_MODULE="#"
-	SIGNAL_OBJS="Parser/intrcheck.o Python/sigcheck.o"
+        USE_SIGNAL_MODULE="#"
+        SIGNAL_OBJS="Parser/intrcheck.o Python/sigcheck.o"
 fi
 
 # This is used to generate Setup.config
@@ -2697,7 +2709,7 @@ yes
                             [Define if you have GNU PTH threads.])
                   LIBS="-lpth $LIBS"
                   THREADOBJ="Python/thread.o"],
-	        [AC_MSG_RESULT(no)
+                [AC_MSG_RESULT(no)
 
     # Just looking for pthread_create in libpthread is not enough:
     # on HP/UX, pthread.h renames pthread_create to a different symbol name.
@@ -2779,13 +2791,13 @@ if test "$posix_threads" = "yes"; then
       case  $ac_sys_system/$ac_sys_release in
       SunOS/5.6) AC_DEFINE(HAVE_PTHREAD_DESTRUCTOR, 1,
                        [Defined for Solaris 2.6 bug in pthread header.])
-		       ;;
+                       ;;
       SunOS/5.8) AC_DEFINE(HAVE_BROKEN_POSIX_SEMAPHORES, 1,
-		       [Define if the Posix semaphores do not work on your system])
-		       ;;
+                       [Define if the Posix semaphores do not work on your system])
+                       ;;
       AIX/*) AC_DEFINE(HAVE_BROKEN_POSIX_SEMAPHORES, 1,
-		       [Define if the Posix semaphores do not work on your system])
-		       ;;
+                       [Define if the Posix semaphores do not work on your system])
+                       ;;
       esac
 
       AC_MSG_CHECKING(if PTHREAD_SCOPE_SYSTEM is supported)
@@ -2854,23 +2866,23 @@ dnl the check does not work on cross compilation case...
 ])
 
 if test "$ipv6" = "yes"; then
-	AC_MSG_CHECKING(if RFC2553 API is available)
-	AC_COMPILE_IFELSE([
-	  AC_LANG_PROGRAM([[#include <sys/types.h>
+        AC_MSG_CHECKING(if RFC2553 API is available)
+        AC_COMPILE_IFELSE([
+          AC_LANG_PROGRAM([[#include <sys/types.h>
 #include <netinet/in.h>]],
-			  [[struct sockaddr_in6 x;
-			    x.sin6_scope_id;]])
-	],[
-	  AC_MSG_RESULT(yes)
-	  ipv6=yes
-	],[
-	  AC_MSG_RESULT(no, IPv6 disabled)
-	  ipv6=no
-	])
+                          [[struct sockaddr_in6 x;
+                            x.sin6_scope_id;]])
+        ],[
+          AC_MSG_RESULT(yes)
+          ipv6=yes
+        ],[
+          AC_MSG_RESULT(no, IPv6 disabled)
+          ipv6=no
+        ])
 fi
 
 if test "$ipv6" = "yes"; then
-	AC_DEFINE(ENABLE_IPV6)
+        AC_DEFINE(ENABLE_IPV6)
 fi
 ])
 
@@ -2879,111 +2891,111 @@ ipv6lib=none
 ipv6trylibc=no
 
 if test "$ipv6" = "yes"; then
-	AC_MSG_CHECKING([ipv6 stack type])
-	for i in inria kame linux-glibc linux-inet6 solaris toshiba v6d zeta;
-	do
-		case $i in
-		inria)
-			dnl http://www.kame.net/
-			AC_EGREP_CPP(yes, [
+        AC_MSG_CHECKING([ipv6 stack type])
+        for i in inria kame linux-glibc linux-inet6 solaris toshiba v6d zeta;
+        do
+                case $i in
+                inria)
+                        dnl http://www.kame.net/
+                        AC_EGREP_CPP(yes, [
 #include <netinet/in.h>
 #ifdef IPV6_INRIA_VERSION
 yes
 #endif],
-				[ipv6type=$i])
-			;;
-		kame)
-			dnl http://www.kame.net/
-			AC_EGREP_CPP(yes, [
+                                [ipv6type=$i])
+                        ;;
+                kame)
+                        dnl http://www.kame.net/
+                        AC_EGREP_CPP(yes, [
 #include <netinet/in.h>
 #ifdef __KAME__
 yes
 #endif],
-				[ipv6type=$i;
-				ipv6lib=inet6
-				ipv6libdir=/usr/local/v6/lib
-				ipv6trylibc=yes])
-			;;
-		linux-glibc)
-			dnl http://www.v6.linux.or.jp/
-			AC_EGREP_CPP(yes, [
+                                [ipv6type=$i;
+                                ipv6lib=inet6
+                                ipv6libdir=/usr/local/v6/lib
+                                ipv6trylibc=yes])
+                        ;;
+                linux-glibc)
+                        dnl http://www.v6.linux.or.jp/
+                        AC_EGREP_CPP(yes, [
 #include <features.h>
 #if defined(__GLIBC__) && ((__GLIBC__ == 2 && __GLIBC_MINOR__ >= 1) || (__GLIBC__ > 2))
 yes
 #endif],
-				[ipv6type=$i;
-				ipv6trylibc=yes])
-			;;
-		linux-inet6)
-			dnl http://www.v6.linux.or.jp/
-			if test -d /usr/inet6; then
-				ipv6type=$i
-				ipv6lib=inet6
-				ipv6libdir=/usr/inet6/lib
-				BASECFLAGS="-I/usr/inet6/include $BASECFLAGS"
-			fi
-			;;
-		solaris)
-			if test -f /etc/netconfig; then
+                                [ipv6type=$i;
+                                ipv6trylibc=yes])
+                        ;;
+                linux-inet6)
+                        dnl http://www.v6.linux.or.jp/
+                        if test -d /usr/inet6; then
+                                ipv6type=$i
+                                ipv6lib=inet6
+                                ipv6libdir=/usr/inet6/lib
+                                BASECFLAGS="-I/usr/inet6/include $BASECFLAGS"
+                        fi
+                        ;;
+                solaris)
+                        if test -f /etc/netconfig; then
                           if $GREP -q tcp6 /etc/netconfig; then
-				ipv6type=$i
-				ipv6trylibc=yes
+                                ipv6type=$i
+                                ipv6trylibc=yes
                           fi
                         fi
-			;;
-		toshiba)
-			AC_EGREP_CPP(yes, [
+                        ;;
+                toshiba)
+                        AC_EGREP_CPP(yes, [
 #include <sys/param.h>
 #ifdef _TOSHIBA_INET6
 yes
 #endif],
-				[ipv6type=$i;
-				ipv6lib=inet6;
-				ipv6libdir=/usr/local/v6/lib])
-			;;
-		v6d)
-			AC_EGREP_CPP(yes, [
+                                [ipv6type=$i;
+                                ipv6lib=inet6;
+                                ipv6libdir=/usr/local/v6/lib])
+                        ;;
+                v6d)
+                        AC_EGREP_CPP(yes, [
 #include </usr/local/v6/include/sys/v6config.h>
 #ifdef __V6D__
 yes
 #endif],
-				[ipv6type=$i;
-				ipv6lib=v6;
-				ipv6libdir=/usr/local/v6/lib;
-				BASECFLAGS="-I/usr/local/v6/include $BASECFLAGS"])
-			;;
-		zeta)
-			AC_EGREP_CPP(yes, [
+                                [ipv6type=$i;
+                                ipv6lib=v6;
+                                ipv6libdir=/usr/local/v6/lib;
+                                BASECFLAGS="-I/usr/local/v6/include $BASECFLAGS"])
+                        ;;
+                zeta)
+                        AC_EGREP_CPP(yes, [
 #include <sys/param.h>
 #ifdef _ZETA_MINAMI_INET6
 yes
 #endif],
-				[ipv6type=$i;
-				ipv6lib=inet6;
-				ipv6libdir=/usr/local/v6/lib])
-			;;
-		esac
-		if test "$ipv6type" != "unknown"; then
-			break
-		fi
-	done
-	AC_MSG_RESULT($ipv6type)
+                                [ipv6type=$i;
+                                ipv6lib=inet6;
+                                ipv6libdir=/usr/local/v6/lib])
+                        ;;
+                esac
+                if test "$ipv6type" != "unknown"; then
+                        break
+                fi
+        done
+        AC_MSG_RESULT($ipv6type)
 fi
 
 if test "$ipv6" = "yes" -a "$ipv6lib" != "none"; then
-	if test -d $ipv6libdir -a -f $ipv6libdir/lib$ipv6lib.a; then
-		LIBS="-L$ipv6libdir -l$ipv6lib $LIBS"
-		echo "using lib$ipv6lib"
-	else
-		if test $ipv6trylibc = "yes"; then
-			echo "using libc"
-		else
-			echo 'Fatal: no $ipv6lib library found.  cannot continue.'
-			echo "You need to fetch lib$ipv6lib.a from appropriate"
-			echo 'ipv6 kit and compile beforehand.'
-			exit 1
-		fi
-	fi
+        if test -d $ipv6libdir -a -f $ipv6libdir/lib$ipv6lib.a; then
+                LIBS="-L$ipv6libdir -l$ipv6lib $LIBS"
+                echo "using lib$ipv6lib"
+        else
+                if test $ipv6trylibc = "yes"; then
+                        echo "using libc"
+                else
+                        echo 'Fatal: no $ipv6lib library found.  cannot continue.'
+                        echo "You need to fetch lib$ipv6lib.a from appropriate"
+                        echo 'ipv6 kit and compile beforehand.'
+                        exit 1
+                fi
+        fi
 fi
 
 AC_MSG_CHECKING(for OSX 10.5 SDK or later)
@@ -3014,7 +3026,7 @@ AC_MSG_RESULT($with_doc_strings)
 # Check for Python-specific malloc support
 AC_MSG_CHECKING(for --with-tsc)
 AC_ARG_WITH(tsc,
-	    AS_HELP_STRING([--with(out)-tsc],[enable/disable timestamp counter profile]),[
+            AS_HELP_STRING([--with(out)-tsc],[enable/disable timestamp counter profile]),[
 if test "$withval" != no
 then 
   AC_DEFINE(WITH_TSC, 1, 
@@ -3081,32 +3093,32 @@ AC_SUBST(DYNLOADFILE)
 AC_MSG_CHECKING(DYNLOADFILE)
 if test -z "$DYNLOADFILE"
 then
-	case $ac_sys_system/$ac_sys_release in
-	AIX*) # Use dynload_shlib.c and dlopen() if we have it; otherwise dynload_aix.c
-	if test "$ac_cv_func_dlopen" = yes
-	then DYNLOADFILE="dynload_shlib.o"
-	else DYNLOADFILE="dynload_aix.o"
-	fi
-	;;
-	BeOS*) DYNLOADFILE="dynload_beos.o";;
-	hp*|HP*) DYNLOADFILE="dynload_hpux.o";;
-	# Use dynload_next.c only on 10.2 and below, which don't have native dlopen()
-	Darwin/@<:@0156@:>@\..*) DYNLOADFILE="dynload_next.o";;
-	atheos*) DYNLOADFILE="dynload_atheos.o";;
-	*)
-	# use dynload_shlib.c and dlopen() if we have it; otherwise stub
-	# out any dynamic loading
-	if test "$ac_cv_func_dlopen" = yes
-	then DYNLOADFILE="dynload_shlib.o"
-	else DYNLOADFILE="dynload_stub.o"
-	fi
-	;;
-	esac
+        case $ac_sys_system/$ac_sys_release in
+        AIX*) # Use dynload_shlib.c and dlopen() if we have it; otherwise dynload_aix.c
+        if test "$ac_cv_func_dlopen" = yes
+        then DYNLOADFILE="dynload_shlib.o"
+        else DYNLOADFILE="dynload_aix.o"
+        fi
+        ;;
+        BeOS*) DYNLOADFILE="dynload_beos.o";;
+        hp*|HP*) DYNLOADFILE="dynload_hpux.o";;
+        # Use dynload_next.c only on 10.2 and below, which don't have native dlopen()
+        Darwin/@<:@0156@:>@\..*) DYNLOADFILE="dynload_next.o";;
+        atheos*) DYNLOADFILE="dynload_atheos.o";;
+        *)
+        # use dynload_shlib.c and dlopen() if we have it; otherwise stub
+        # out any dynamic loading
+        if test "$ac_cv_func_dlopen" = yes
+        then DYNLOADFILE="dynload_shlib.o"
+        else DYNLOADFILE="dynload_stub.o"
+        fi
+        ;;
+        esac
 fi
 AC_MSG_RESULT($DYNLOADFILE)
 if test "$DYNLOADFILE" != "dynload_stub.o"
 then
-	AC_DEFINE(HAVE_DYNAMIC_LOADING, 1,
+        AC_DEFINE(HAVE_DYNAMIC_LOADING, 1,
         [Defined when any dynamic module loading is enabled.])
 fi
 
@@ -3116,9 +3128,9 @@ AC_SUBST(MACHDEP_OBJS)
 AC_MSG_CHECKING(MACHDEP_OBJS)
 if test -z "$MACHDEP_OBJS"
 then
-	MACHDEP_OBJS=$extra_machdep_objs
+        MACHDEP_OBJS=$extra_machdep_objs
 else
-	MACHDEP_OBJS="$MACHDEP_OBJS $extra_machdep_objs"
+        MACHDEP_OBJS="$MACHDEP_OBJS $extra_machdep_objs"
 fi
 AC_MSG_RESULT(MACHDEP_OBJS)
 
@@ -3317,20 +3329,20 @@ dnl environment as setup.py (and leaving it out can cause configure to use the
 dnl wrong version of the library)
 case $ac_sys_system/$ac_sys_release in
 Darwin/*) 
-	_CUR_CFLAGS="${CFLAGS}"
-	_CUR_LDFLAGS="${LDFLAGS}"
-	CFLAGS="${CFLAGS} -Wl,-search_paths_first"
-	LDFLAGS="${LDFLAGS} -Wl,-search_paths_first -L/usr/local/lib"
-	;;
+        _CUR_CFLAGS="${CFLAGS}"
+        _CUR_LDFLAGS="${LDFLAGS}"
+        CFLAGS="${CFLAGS} -Wl,-search_paths_first"
+        LDFLAGS="${LDFLAGS} -Wl,-search_paths_first -L/usr/local/lib"
+        ;;
 esac
 
 AC_CHECK_LIB(z, inflateCopy, AC_DEFINE(HAVE_ZLIB_COPY, 1, [Define if the zlib library has inflateCopy]))
 
 case $ac_sys_system/$ac_sys_release in
 Darwin/*) 
-	CFLAGS="${_CUR_CFLAGS}"
-	LDFLAGS="${_CUR_LDFLAGS}"
-	;;
+        CFLAGS="${_CUR_CFLAGS}"
+        LDFLAGS="${_CUR_LDFLAGS}"
+        ;;
 esac
 
 AC_MSG_CHECKING(for hstrerror)
@@ -3413,7 +3425,7 @@ AC_CHECK_FUNCS(setpgrp,
 )
 AC_CHECK_FUNCS(gettimeofday, 
   AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <sys/time.h>]],
-  				     [[gettimeofday((struct timeval*)0,(struct timezone*)0);]])],
+                                     [[gettimeofday((struct timeval*)0,(struct timezone*)0);]])],
     [],
     [AC_DEFINE(GETTIMEOFDAY_NO_TZ, 1,
       [Define if gettimeofday() does not have second (timezone) argument
@@ -3422,7 +3434,10 @@ AC_CHECK_FUNCS(gettimeofday,
 )
 
 AC_MSG_CHECKING(for major, minor, and makedev)
-AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+# AROS: wrapped in AC_CACHE_VAL so that cross builds can pre-seed the
+# answer in config.site (the link test is not reliable for AROSC).
+AC_CACHE_VAL(ac_cv_have_device_macros,
+[AC_LINK_IFELSE([AC_LANG_PROGRAM([[
 #if defined(MAJOR_IN_MKDEV)
 #include <sys/mkdev.h>
 #elif defined(MAJOR_IN_SYSMACROS)
@@ -3433,24 +3448,33 @@ AC_LINK_IFELSE([AC_LANG_PROGRAM([[
 ]], [[
   makedev(major(0),minor(0));
 ]])],[
-  AC_DEFINE(HAVE_DEVICE_MACROS, 1,
-	    [Define to 1 if you have the device macros.])
-  AC_MSG_RESULT(yes)
+  ac_cv_have_device_macros=yes
 ],[
+  ac_cv_have_device_macros=no
+])])
+if test "$ac_cv_have_device_macros" = "yes"; then
+  AC_DEFINE(HAVE_DEVICE_MACROS, 1,
+            [Define to 1 if you have the device macros.])
+  AC_MSG_RESULT(yes)
+else
   AC_MSG_RESULT(no)
-])
+fi
 
 # On OSF/1 V5.1, getaddrinfo is available, but a define
 # for [no]getaddrinfo in netdb.h. 
 AC_MSG_CHECKING(for getaddrinfo)
-AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+# AROS: wrapped in AC_CACHE_VAL so that cross builds can pre-seed the
+# answer in config.site (the link test is not reliable for AROSC).
+AC_CACHE_VAL(ac_cv_have_getaddrinfo,
+[AC_LINK_IFELSE([AC_LANG_PROGRAM([[
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netdb.h>
 #include <stdio.h>
 ]], [[getaddrinfo(NULL, NULL, NULL, NULL);]])],
-[have_getaddrinfo=yes],
-[have_getaddrinfo=no])
+[ac_cv_have_getaddrinfo=yes],
+[ac_cv_have_getaddrinfo=no])])
+have_getaddrinfo=$ac_cv_have_getaddrinfo
 AC_MSG_RESULT($have_getaddrinfo)
 if test $have_getaddrinfo = yes
 then
@@ -3560,14 +3584,14 @@ AC_MSG_RESULT($ac_cv_buggy_getaddrinfo)
 
 if test $have_getaddrinfo = no -o "$ac_cv_buggy_getaddrinfo" = yes
 then
-	if test $ipv6 = yes
-	then
-		echo 'Fatal: You must get working getaddrinfo() function.'
-		echo '       or you can specify "--disable-ipv6"'.
-		exit 1
-	fi
+        if test $ipv6 = yes
+        then
+                echo 'Fatal: You must get working getaddrinfo() function.'
+                echo '       or you can specify "--disable-ipv6"'.
+                exit 1
+        fi
 else
-	AC_DEFINE(HAVE_GETADDRINFO, 1, [Define if you have the getaddrinfo function.])
+        AC_DEFINE(HAVE_GETADDRINFO, 1, [Define if you have the getaddrinfo function.])
 fi
 
 AC_CHECK_FUNCS(getnameinfo)
@@ -3615,19 +3639,19 @@ AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <netdb.h>]], [[struct addrinfo a]]
   [ac_cv_struct_addrinfo=no]))
 AC_MSG_RESULT($ac_cv_struct_addrinfo)
 if test $ac_cv_struct_addrinfo = yes; then
-	AC_DEFINE(HAVE_ADDRINFO, 1, [struct addrinfo (netdb.h)])
+        AC_DEFINE(HAVE_ADDRINFO, 1, [struct addrinfo (netdb.h)])
 fi
 
 AC_MSG_CHECKING(for sockaddr_storage)
 AC_CACHE_VAL(ac_cv_struct_sockaddr_storage,
 AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
-#		include <sys/types.h>
-#		include <sys/socket.h>]], [[struct sockaddr_storage s]])],
+#               include <sys/types.h>
+#               include <sys/socket.h>]], [[struct sockaddr_storage s]])],
   [ac_cv_struct_sockaddr_storage=yes],
   [ac_cv_struct_sockaddr_storage=no]))
 AC_MSG_RESULT($ac_cv_struct_sockaddr_storage)
 if test $ac_cv_struct_sockaddr_storage = yes; then
-	AC_DEFINE(HAVE_SOCKADDR_STORAGE, 1, [struct sockaddr_storage (sys/socket.h)])
+        AC_DEFINE(HAVE_SOCKADDR_STORAGE, 1, [struct sockaddr_storage (sys/socket.h)])
 fi
 
 # checks for compiler characteristics
@@ -3666,12 +3690,12 @@ AC_MSG_CHECKING(for variable length prototypes and stdarg.h)
 AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
 #include <stdarg.h>
 int foo(int x, ...) {
-	va_list va;
-	va_start(va, x);
-	va_arg(va, int);
-	va_arg(va, char *);
-	va_arg(va, double);
-	return 0;
+        va_list va;
+        va_start(va, x);
+        va_arg(va, int);
+        va_arg(va, char *);
+        va_arg(va, double);
+        return 0;
 }
 ]], [[return foo(10, "", 3.14);]])],[
   AC_DEFINE(HAVE_STDARG_PROTOTYPES, 1,
@@ -4158,7 +4182,7 @@ then
   #include <wchar.h>
   int main()
   {
-	/* Success: exit code 0 */
+        /* Success: exit code 0 */
         exit((((wchar_t) -1) < ((wchar_t) 0)) ? 0 : 1);
   }
   ]])],
@@ -4246,7 +4270,7 @@ AC_CACHE_VAL(ac_cv_rshift_extends_sign, [
 AC_RUN_IFELSE([AC_LANG_SOURCE([[
 int main()
 {
-	exit(((-1)>>3 == -1) ? 0 : 1);
+        exit(((-1)>>3 == -1) ? 0 : 1);
 }
 ]])],
 [ac_cv_rshift_extends_sign=yes],
@@ -4264,10 +4288,10 @@ fi
 AC_MSG_CHECKING(for getc_unlocked() and friends)
 AC_CACHE_VAL(ac_cv_have_getc_unlocked, [
 AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <stdio.h>]], [[
-	FILE *f = fopen("/dev/null", "r");
-	flockfile(f);
-	getc_unlocked(f);
-	funlockfile(f);
+        FILE *f = fopen("/dev/null", "r");
+        flockfile(f);
+        getc_unlocked(f);
+        funlockfile(f);
 ]])],[ac_cv_have_getc_unlocked=yes],[ac_cv_have_getc_unlocked=no])])
 AC_MSG_RESULT($ac_cv_have_getc_unlocked)
 if test "$ac_cv_have_getc_unlocked" = yes
@@ -4311,7 +4335,7 @@ fi
 
 # check for readline 2.1
 AC_CHECK_LIB(readline, rl_callback_handler_install,
-	AC_DEFINE(HAVE_RL_CALLBACK, 1,
+        AC_DEFINE(HAVE_RL_CALLBACK, 1,
         [Define if you have readline 2.1]), ,$READLINE_LIBS)
 
 # check for readline 2.2
@@ -4333,22 +4357,22 @@ fi
 
 # check for readline 4.0
 AC_CHECK_LIB(readline, rl_pre_input_hook,
-	AC_DEFINE(HAVE_RL_PRE_INPUT_HOOK, 1,
+        AC_DEFINE(HAVE_RL_PRE_INPUT_HOOK, 1,
         [Define if you have readline 4.0]), ,$READLINE_LIBS)
 
 # also in 4.0
 AC_CHECK_LIB(readline, rl_completion_display_matches_hook,
-	AC_DEFINE(HAVE_RL_COMPLETION_DISPLAY_MATCHES_HOOK, 1,
+        AC_DEFINE(HAVE_RL_COMPLETION_DISPLAY_MATCHES_HOOK, 1,
         [Define if you have readline 4.0]), ,$READLINE_LIBS)
 
 # also in 4.0, but not in editline
 AC_CHECK_LIB(readline, rl_resize_terminal,
-	AC_DEFINE(HAVE_RL_RESIZE_TERMINAL, 1,
+        AC_DEFINE(HAVE_RL_RESIZE_TERMINAL, 1,
         [Define if you have readline 4.0]), ,$READLINE_LIBS)
 
 # check for readline 4.2
 AC_CHECK_LIB(readline, rl_completion_matches,
-	AC_DEFINE(HAVE_RL_COMPLETION_MATCHES, 1,
+        AC_DEFINE(HAVE_RL_COMPLETION_MATCHES, 1,
         [Define if you have readline 4.2]), ,$READLINE_LIBS)
 
 # also in readline 4.2
@@ -4374,10 +4398,10 @@ AC_RUN_IFELSE([AC_LANG_SOURCE([[
 #include <unistd.h>
 int main()
 {
-	int val1 = nice(1);
-	if (val1 != -1 && val1 == nice(2))
-		exit(0);
-	exit(1);
+        int val1 = nice(1);
+        if (val1 != -1 && val1 == nice(2))
+                exit(0);
+        exit(1);
 }
 ]])],
 [ac_cv_broken_nice=yes],
@@ -4435,57 +4459,57 @@ extern char *tzname[];
 
 int main()
 {
-	/* Note that we need to ensure that not only does tzset(3)
-	   do 'something' with localtime, but it works as documented
-	   in the library reference and as expected by the test suite.
-	   This includes making sure that tzname is set properly if
-	   tm->tm_zone does not exist since it is the alternative way
-	   of getting timezone info.
+        /* Note that we need to ensure that not only does tzset(3)
+           do 'something' with localtime, but it works as documented
+           in the library reference and as expected by the test suite.
+           This includes making sure that tzname is set properly if
+           tm->tm_zone does not exist since it is the alternative way
+           of getting timezone info.
 
-	   Red Hat 6.2 doesn't understand the southern hemisphere 
-	   after New Year's Day.
-	*/
+           Red Hat 6.2 doesn't understand the southern hemisphere 
+           after New Year's Day.
+        */
 
-	time_t groundhogday = 1044144000; /* GMT-based */
-	time_t midyear = groundhogday + (365 * 24 * 3600 / 2);
+        time_t groundhogday = 1044144000; /* GMT-based */
+        time_t midyear = groundhogday + (365 * 24 * 3600 / 2);
 
-	putenv("TZ=UTC+0");
-	tzset();
-	if (localtime(&groundhogday)->tm_hour != 0)
-	    exit(1);
+        putenv("TZ=UTC+0");
+        tzset();
+        if (localtime(&groundhogday)->tm_hour != 0)
+            exit(1);
 #if HAVE_TZNAME
-	/* For UTC, tzname[1] is sometimes "", sometimes "   " */
-	if (strcmp(tzname[0], "UTC") || 
-		(tzname[1][0] != 0 && tzname[1][0] != ' '))
-	    exit(1);
+        /* For UTC, tzname[1] is sometimes "", sometimes "   " */
+        if (strcmp(tzname[0], "UTC") || 
+                (tzname[1][0] != 0 && tzname[1][0] != ' '))
+            exit(1);
 #endif
 
-	putenv("TZ=EST+5EDT,M4.1.0,M10.5.0");
-	tzset();
-	if (localtime(&groundhogday)->tm_hour != 19)
-	    exit(1);
+        putenv("TZ=EST+5EDT,M4.1.0,M10.5.0");
+        tzset();
+        if (localtime(&groundhogday)->tm_hour != 19)
+            exit(1);
 #if HAVE_TZNAME
-	if (strcmp(tzname[0], "EST") || strcmp(tzname[1], "EDT"))
-	    exit(1);
+        if (strcmp(tzname[0], "EST") || strcmp(tzname[1], "EDT"))
+            exit(1);
 #endif
 
-	putenv("TZ=AEST-10AEDT-11,M10.5.0,M3.5.0");
-	tzset();
-	if (localtime(&groundhogday)->tm_hour != 11)
-	    exit(1);
+        putenv("TZ=AEST-10AEDT-11,M10.5.0,M3.5.0");
+        tzset();
+        if (localtime(&groundhogday)->tm_hour != 11)
+            exit(1);
 #if HAVE_TZNAME
-	if (strcmp(tzname[0], "AEST") || strcmp(tzname[1], "AEDT"))
-	    exit(1);
+        if (strcmp(tzname[0], "AEST") || strcmp(tzname[1], "AEDT"))
+            exit(1);
 #endif
 
 #if HAVE_STRUCT_TM_TM_ZONE
-	if (strcmp(localtime(&groundhogday)->tm_zone, "AEDT"))
-	    exit(1);
-	if (strcmp(localtime(&midyear)->tm_zone, "AEST"))
-	    exit(1);
+        if (strcmp(localtime(&groundhogday)->tm_zone, "AEDT"))
+            exit(1);
+        if (strcmp(localtime(&midyear)->tm_zone, "AEST"))
+            exit(1);
 #endif
 
-	exit(0);
+        exit(0);
 }
 ]])],
 [ac_cv_working_tzset=yes],
@@ -4788,7 +4812,7 @@ fi
 
 if test $ac_sys_system = Darwin
 then
-	LIBS="$LIBS -framework CoreFoundation"
+        LIBS="$LIBS -framework CoreFoundation"
 fi
 
 
@@ -4815,16 +4839,16 @@ int main()
     char buffer[256];
 
     if(sprintf(buffer, "%zd", (size_t)123) < 0)
-       	return 1;
+        return 1;
 
     if (strcmp(buffer, "123"))
-	return 1;
+        return 1;
 
     if (sprintf(buffer, "%zd", (Py_ssize_t)-123) < 0)
-       	return 1;
+        return 1;
 
     if (strcmp(buffer, "-123"))
-	return 1;
+        return 1;
 
     return 0;
 }
@@ -4946,19 +4970,19 @@ AC_OUTPUT
 echo "creating Modules/Setup"
 if test ! -f Modules/Setup
 then
-	cp $srcdir/Modules/Setup.dist Modules/Setup
+        cp $srcdir/Modules/Setup.dist Modules/Setup
 fi
 
 echo "creating Modules/Setup.local"
 if test ! -f Modules/Setup.local
 then
-	echo "# Edit this file for local setup changes" >Modules/Setup.local
+        echo "# Edit this file for local setup changes" >Modules/Setup.local
 fi
 
 echo "creating Makefile"
 $SHELL $srcdir/Modules/makesetup -c $srcdir/Modules/config.c.in \
-			-s Modules Modules/Setup.config \
-			Modules/Setup.local Modules/Setup
+                        -s Modules Modules/Setup.config \
+                        Modules/Setup.local Modules/Setup
 
 case $ac_sys_system in
 BeOS)

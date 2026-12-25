@@ -139,6 +139,26 @@ corresponding Unix manual entries for more information on calls.");
 #else
 #if defined(PYOS_OS2) && defined(PYCC_GCC) || defined(__VMS)
 /* Everything needed is defined in PC/os2emx/pyconfig.h or vms/pyconfig.h */
+#elif defined(__AROS__)
+/* AROS: same treatment as OS/2 above — the AROSC C library decides what
+   is available.  In particular HAVE_FORK is deliberately NOT defined:
+   AROSC implements vfork() only, and the port documents os.fork() as
+   unsupported (see PATCHES.md / TEST_REPORT.md).  All functions below
+   are verified to exist in the AROS SDK static libraries. */
+#define HAVE_EXECV      1
+#define HAVE_GETCWD     1
+#define HAVE_GETEGID    1
+#define HAVE_GETEUID    1
+#define HAVE_GETGID     1
+#define HAVE_GETPPID    1
+#define HAVE_GETUID     1
+#define HAVE_KILL       1
+#define HAVE_OPENDIR    1
+#define HAVE_PIPE       1
+#define HAVE_POPEN      1
+#define HAVE_SYSTEM     1
+#define HAVE_WAIT       1
+#define HAVE_TTYNAME    1
 #else                   /* all other compilers */
 /* Unix functions that the configure script doesn't check for */
 #define HAVE_EXECV      1

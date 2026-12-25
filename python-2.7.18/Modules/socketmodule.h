@@ -104,7 +104,12 @@ typedef union sock_addr {
 #endif
 #ifdef ENABLE_IPV6
     struct sockaddr_in6 in6;
+#ifndef __AROS__
+    /* AROSC does not provide struct sockaddr_storage (and CPython's
+       socketmodule.c never references this union member), so simply
+       reserve no storage for it on AROS. */
     struct sockaddr_storage storage;
+#endif
 #endif
 #ifdef HAVE_BLUETOOTH_BLUETOOTH_H
     struct sockaddr_l2 bt_l2;

@@ -1,0 +1,7 @@
+# build artifacts
+*.o
+*.a
+build-i386/
+build-x86_64/
+__pycache__/
+*.pyc
